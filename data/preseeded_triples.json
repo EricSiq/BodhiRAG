@@ -4,7 +4,7 @@
     "relationship": "causes",
     "object": "Bone Loss",
     "evidence_span": "Bone is a dynamically remodeled tissue that requires gravity-mediated mechanical stimulation for maintenance of mineral content and structure. Homeostasis in bone occurs through a balance in the activities and signaling of osteoclasts, oste",
-    "source_title": "Unknown",
+    "source_title": "Microgravity induces pelvic bone loss through osteoclastic activity, osteocytic osteolysis, and osteoblastic cell cycle inhibition by CDKN1a/p21",
     "source_url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3630201/"
   },
   {
@@ -12,31 +12,31 @@
     "relationship": "affects",
     "object": "Stem Cells",
     "evidence_span": "Bone is a dynamically remodeled tissue that requires gravity-mediated mechanical stimulation for maintenance of mineral content and structure. Homeostasis in bone occurs through a balance in the activities and signaling of osteoclasts, oste",
-    "source_title": "Unknown",
+    "source_title": "Microgravity induces pelvic bone loss through osteoclastic activity, osteocytic osteolysis, and osteoblastic cell cycle inhibition by CDKN1a/p21",
     "source_url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3630201/"
   },
   {
     "subject": "Microgravity",
     "relationship": "causes",
     "object": "Bone Loss",
-    "evidence_span": "to microgravity for 15-days on the STS-131 space shuttle mission. Analysis of the pelvis by \u00b5CT shows decreases in bone volume fraction (BV/TV) of 6.29%, and bone thickness of 11.91%. TRAP-positive osteoclast-covered trabecular bone surface",
-    "source_title": "Unknown",
+    "evidence_span": "Analysis of the pelvis by \u00b5CT shows decreases in bone volume fraction (BV/TV) of 6.29%, and bone thickness of 11.91%. TRAP-positive osteoclast-covered trabecular bone surfaces also increased in microgravity by 170% (p = 0.004), indicating o",
+    "source_title": "Microgravity induces pelvic bone loss through osteoclastic activity, osteocytic osteolysis, and osteoblastic cell cycle inhibition by CDKN1a/p21",
     "source_url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3630201/"
   },
   {
     "subject": "Microgravity",
     "relationship": "causes",
     "object": "Bone Loss",
-    "evidence_span": "as also up-regulated in microgravity (+12.94, +2.98 and +16.85 fold respectively, p<0.01), with MMP10 localized to osteocytes, and consistent with induction of osteocytic osteolysis. Furthermore, expression of CDKN1a/p21 in bone increased 3",
-    "source_title": "Unknown",
+    "evidence_span": "Expression of matrix metalloproteinases (MMP) 1, 3, and 10 in bone, as measured by RT-qPCR, was also up-regulated in microgravity (+12.94, +2.98 and +16.85 fold respectively, p<0.01), with MMP10 localized to osteocytes, and consistent with ",
+    "source_title": "Microgravity induces pelvic bone loss through osteoclastic activity, osteocytic osteolysis, and osteoblastic cell cycle inhibition by CDKN1a/p21",
     "source_url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3630201/"
   },
   {
     "subject": "Microgravity",
     "relationship": "causes",
     "object": "Bone Loss",
-    "evidence_span": "n of the mouse skeleton as an active site of rapid bone loss in microgravity, and indicate that this loss is not limited to osteoclastic degradation. Therefore, this study offers new evidence for microgravity-induced osteocytic osteolysis, ",
-    "source_title": "Unknown",
+    "evidence_span": "In conclusion, our findings identify the pelvic and femoral region of the mouse skeleton as an active site of rapid bone loss in microgravity, and indicate that this loss is not limited to osteoclastic degradation. Therefore, this study off",
+    "source_title": "Microgravity induces pelvic bone loss through osteoclastic activity, osteocytic osteolysis, and osteoblastic cell cycle inhibition by CDKN1a/p21",
     "source_url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3630201/"
   },
   {
@@ -44,7 +44,7 @@
     "relationship": "affects",
     "object": "Immune Response",
     "evidence_span": "Microgravity, defined by minimal gravitational forces, represents a unique environment that profoundly influences biological systems, including human cells. This review examines the effects of microgravity on biological processes and their ",
-    "source_title": "Unknown",
+    "source_title": "Stem Cell Health and Tissue Regeneration in Microgravity",
     "source_url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC11988870/"
   },
   {
@@ -52,23 +52,23 @@
     "relationship": "affects",
     "object": "Stem Cells",
     "evidence_span": "Microgravity, defined by minimal gravitational forces, represents a unique environment that profoundly influences biological systems, including human cells. This review examines the effects of microgravity on biological processes and their ",
-    "source_title": "Unknown",
+    "source_title": "Stem Cell Health and Tissue Regeneration in Microgravity",
     "source_url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC11988870/"
   },
   {
     "subject": "Microgravity",
     "relationship": "causes",
     "object": "Bone Loss",
-    "evidence_span": "ing novel insights for oncology research. Additionally, microgravity enhances tissue regeneration by modulating critical pathways, including Hippo and PI3K-Akt, thereby improving stem cell differentiation into hematopoietic and cardiomyocyt",
-    "source_title": "Unknown",
+    "evidence_span": "Additionally, microgravity enhances tissue regeneration by modulating critical pathways, including Hippo and PI3K-Akt, thereby improving stem cell differentiation into hematopoietic and cardiomyocyte lineages. At the organ level, microgravi",
+    "source_title": "Stem Cell Health and Tissue Regeneration in Microgravity",
     "source_url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC11988870/"
   },
   {
     "subject": "Microgravity",
     "relationship": "affects",
     "object": "Stem Cells",
-    "evidence_span": "ing novel insights for oncology research. Additionally, microgravity enhances tissue regeneration by modulating critical pathways, including Hippo and PI3K-Akt, thereby improving stem cell differentiation into hematopoietic and cardiomyocyt",
-    "source_title": "Unknown",
+    "evidence_span": "Additionally, microgravity enhances tissue regeneration by modulating critical pathways, including Hippo and PI3K-Akt, thereby improving stem cell differentiation into hematopoietic and cardiomyocyte lineages. At the organ level, microgravi",
+    "source_title": "Stem Cell Health and Tissue Regeneration in Microgravity",
     "source_url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC11988870/"
   },
   {
@@ -76,7 +76,7 @@
     "relationship": "affects",
     "object": "Stem Cells",
     "evidence_span": "Therapeutic effects of adult stem-cell transplantations are limited by poor cell-retention in target organs, and a reduced potential for optimal cell differentiation compared to embryonic stem cells. However, contemporary studies have indic",
-    "source_title": "Unknown",
+    "source_title": "Microgravity Reduces the Differentiation and Regenerative Potential of Embryonic Stem Cells",
     "source_url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7998608/"
   },
   {
@@ -84,23 +84,23 @@
     "relationship": "affects",
     "object": "Gene Expression",
     "evidence_span": "The International Space Station (ISS) National Laboratory is dedicated to studying the effects of space on life and physical systems, and to developing new science and technologies for space exploration. A key aspect of achieving these goal",
-    "source_title": "Unknown",
+    "source_title": "Microgravity validation of a novel system for RNA isolation and multiplex quantitative real time PCR analysis of gene expression on the International Space Station",
     "source_url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5587110/"
   },
   {
     "subject": "Microgravity",
     "relationship": "affects",
     "object": "Gene Expression",
-    "evidence_span": "analysis on-orbit. This includes a novel fluidic RNA Sample Preparation Module and fluid transfer devices, all-in-one lyophilized PCR assays, centrifuge, and a real-time PCR thermal cycler. Here we describe the results from the WetLab-2 val",
-    "source_title": "Unknown",
+    "evidence_span": "This includes a novel fluidic RNA Sample Preparation Module and fluid transfer devices, all-in-one lyophilized PCR assays, centrifuge, and a real-time PCR thermal cycler. Here we describe the results from the WetLab-2 validation experiments",
+    "source_title": "Microgravity validation of a novel system for RNA isolation and multiplex quantitative real time PCR analysis of gene expression on the International Space Station",
     "source_url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5587110/"
   },
   {
     "subject": "Microgravity",
     "relationship": "affects",
     "object": "Gene Expression",
-    "evidence_span": "NA standards were similar to Earth (1 g) controls. Also, on-orbit multiplex analysis of gene expression from bacterial cells and mammalian tissue RNA samples was successfully conducted in about 3 h, with data transmitted within 2 h of exper",
-    "source_title": "Unknown",
+    "evidence_span": "Also, on-orbit multiplex analysis of gene expression from bacterial cells and mammalian tissue RNA samples was successfully conducted in about 3 h, with data transmitted within 2 h of experiment completion. Thermal cycling in microgravity r",
+    "source_title": "Microgravity validation of a novel system for RNA isolation and multiplex quantitative real time PCR analysis of gene expression on the International Space Station",
     "source_url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5587110/"
   },
   {
@@ -108,7 +108,7 @@
     "relationship": "causes",
     "object": "Oxidative Stress",
     "evidence_span": "Spaceflight causes cardiovascular changes due to microgravity-induced redistribution of body fluids and musculoskeletal unloading. Cardiac deconditioning and atrophy on Earth are associated with altered Trp53 and oxidative stress-related pa",
-    "source_title": "Unknown",
+    "source_title": "Spaceflight Modulates the Expression of Key Oxidative Stress and Cell Cycle Related Genes in Heart",
     "source_url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8396460/"
   },
   {
@@ -116,39 +116,39 @@
     "relationship": "affects",
     "object": "Cardiovascular System",
     "evidence_span": "Spaceflight causes cardiovascular changes due to microgravity-induced redistribution of body fluids and musculoskeletal unloading. Cardiac deconditioning and atrophy on Earth are associated with altered Trp53 and oxidative stress-related pa",
-    "source_title": "Unknown",
+    "source_title": "Spaceflight Modulates the Expression of Key Oxidative Stress and Cell Cycle Related Genes in Heart",
     "source_url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8396460/"
   },
   {
     "subject": "Space Radiation",
     "relationship": "affects",
     "object": "Gene Expression",
-    "evidence_span": "vo regardless of radiation type or dose; 56Fe (200 cGy) inhibited osteoblastogenesis by more than 90% (5 weeks and 1 year post-IR). After 5 weeks, irradiation (protons or 56Fe) caused few changes in gene expression levels during osteoblasto",
-    "source_title": "Unknown",
+    "evidence_span": "Marrow cells produced mineralized nodules ex vivo regardless of radiation type or dose; 56Fe (200 cGy) inhibited osteoblastogenesis by more than 90% (5 weeks and 1 year post-IR). After 5 weeks, irradiation (protons or 56Fe) caused few chang",
+    "source_title": "Dose- and Ion-Dependent Effects in the Oxidative Stress Response to Space-Like Radiation Exposure in the Skeletal System",
     "source_url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5666799/"
   },
   {
     "subject": "Space Radiation",
     "relationship": "affects",
     "object": "Gene Expression",
-    "evidence_span": "sistent bone loss, whereas only high-LET 56Fe increased redox-related gene expression, albeit to a limited extent, and inhibited osteoblastogenesis. Doses below 50 cGy did not elicit widespread responses in any parameter measured. We conclu",
-    "source_title": "Unknown",
+    "evidence_span": "In sum, either protons or 56Fe at a relatively high dose (200 cGy) caused persistent bone loss, whereas only high-LET 56Fe increased redox-related gene expression, albeit to a limited extent, and inhibited osteoblastogenesis. Doses below 50",
+    "source_title": "Dose- and Ion-Dependent Effects in the Oxidative Stress Response to Space-Like Radiation Exposure in the Skeletal System",
     "source_url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5666799/"
   },
   {
     "subject": "Microgravity",
     "relationship": "affects",
     "object": "Immune Response",
-    "evidence_span": "in both hypergravity and spaceflight. Focusing on infections mediated through the conserved Toll and Imd signaling pathways, we found that hypergravity improves resistance to Toll-mediated fungal infections except in a known gravitaxis muta",
-    "source_title": "Unknown",
+    "evidence_span": "To understand these issues better and to contribute to design of effective countermeasures, we used the Drosophila model of innate immunity to study immune responses in both hypergravity and spaceflight. Focusing on infections mediated thro",
+    "source_title": "Toll mediated infection response is altered by gravity and spaceflight in Drosophila",
     "source_url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3901686/"
   },
   {
     "subject": "Space Radiation",
     "relationship": "causes",
     "object": "Oxidative Stress",
-    "evidence_span": "o human endothelial cells (HUVECs) cultured for 7 days on the International Space Station (ISS). We observed common molecular pathways between simulated space radiation and HUVECs flown on the ISS. The analysis suggests FYN is the central d",
-    "source_title": "Unknown",
+    "evidence_span": "We observed common molecular pathways between simulated space radiation and HUVECs flown on the ISS. The analysis suggests FYN is the central driver/hub for the cardiovascular response to space radiation: the known oxidative stress induced ",
+    "source_title": "GeneLab database analyses suggest long-term impact of space radiation on the cardiovascular system by the activation of FYN through reactive oxygen species.",
     "source_url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC6387434/"
   },
   {
@@ -156,7 +156,7 @@
     "relationship": "causes",
     "object": "DNA Damage",
     "evidence_span": "Despite surging interest in space travel in recent decades, the impacts of prolonged, elevated exposure to galactic cosmic radiation (GCR) on human health remain poorly understood. This form of ionizing radiation causes significant changes ",
-    "source_title": "Unknown",
+    "source_title": "Chromosomal positioning and epigenetic architecture influence DNA methylation patterns triggered by galactic cosmic radiation",
     "source_url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC10789781/"
   },
   {
@@ -164,23 +164,23 @@
     "relationship": "affects",
     "object": "Gene Expression",
     "evidence_span": "Despite surging interest in space travel in recent decades, the impacts of prolonged, elevated exposure to galactic cosmic radiation (GCR) on human health remain poorly understood. This form of ionizing radiation causes significant changes ",
-    "source_title": "Unknown",
+    "source_title": "Chromosomal positioning and epigenetic architecture influence DNA methylation patterns triggered by galactic cosmic radiation",
     "source_url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC10789781/"
   },
   {
     "subject": "Space Radiation",
     "relationship": "causes",
     "object": "DNA Damage",
-    "evidence_span": "in distinct radial layers of cell nucleus. Next, we validated our results using gene expression data of mice irradiated with simulated GCR and JAXA astronauts. We showed that primarily 56Fe induces a persistent DNA methylation increase wher",
-    "source_title": "Unknown",
+    "evidence_span": "Next, we validated our results using gene expression data of mice irradiated with simulated GCR and JAXA astronauts. We showed that primarily 56Fe induces a persistent DNA methylation increase whereas 28Si and X-ray induce a decrease DNA me",
+    "source_title": "Chromosomal positioning and epigenetic architecture influence DNA methylation patterns triggered by galactic cosmic radiation",
     "source_url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC10789781/"
   },
   {
     "subject": "Space Radiation",
     "relationship": "affects",
     "object": "Gene Expression",
-    "evidence_span": "in distinct radial layers of cell nucleus. Next, we validated our results using gene expression data of mice irradiated with simulated GCR and JAXA astronauts. We showed that primarily 56Fe induces a persistent DNA methylation increase wher",
-    "source_title": "Unknown",
+    "evidence_span": "Next, we validated our results using gene expression data of mice irradiated with simulated GCR and JAXA astronauts. We showed that primarily 56Fe induces a persistent DNA methylation increase whereas 28Si and X-ray induce a decrease DNA me",
+    "source_title": "Chromosomal positioning and epigenetic architecture influence DNA methylation patterns triggered by galactic cosmic radiation",
     "source_url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC10789781/"
   },
   {
@@ -188,23 +188,23 @@
     "relationship": "causes",
     "object": "DNA Damage",
     "evidence_span": "Our previous research revealed a key microRNA signature that is associated with spaceflight that can be used as a biomarker and to develop countermeasure treatments to mitigate the damage caused by space radiation. Here, we expand on this w",
-    "source_title": "Unknown",
+    "source_title": "Space radiation damage rescued by inhibition of key spaceflight associated miRNAs",
     "source_url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC11166944/"
   },
   {
     "subject": "Space Radiation",
     "relationship": "causes",
     "object": "DNA Damage",
-    "evidence_span": "d DNA double strand breaks (DSBs) activity and rescue of mitochondria functions are observed after antagomir treatment. Using data from astronaut participants in the NASA Twin Study, Inspiration4, and JAXA missions, we reveal the genes and ",
-    "source_title": "Unknown",
+    "evidence_span": "Significant reduction of inflammation and DNA double strand breaks (DSBs) activity and rescue of mitochondria functions are observed after antagomir treatment. Using data from astronaut participants in the NASA Twin Study, Inspiration4, and",
+    "source_title": "Space radiation damage rescued by inhibition of key spaceflight associated miRNAs",
     "source_url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC11166944/"
   },
   {
     "subject": "Microgravity",
     "relationship": "affects",
     "object": "Immune Response",
-    "evidence_span": "han ground-based controls, but the increased virulence phenotype of S. marcescens did not persist after the bacterial cultures were passaged on the ground. Increased virulence was also observed in bacteria that were grown in simulated micro",
-    "source_title": "Unknown",
+    "evidence_span": "marcescens did not persist after the bacterial cultures were passaged on the ground. Increased virulence was also observed in bacteria that were grown in simulated microgravity conditions on the ground using the rotating wall vessel. Increa",
+    "source_title": "Innate immune responses of Drosophila melanogaster are altered by spaceflight.",
     "source_url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7000411/"
   },
   {
@@ -212,23 +212,23 @@
     "relationship": "affects",
     "object": "Gene Expression",
     "evidence_span": "SUMMARYUnderstanding the effects of microgravity on human organs is crucial to exploration of low-earth orbit, the moon, and beyond. Drosophila can be sent to space in large numbers to examine the effects of microgravity on heart structure ",
-    "source_title": "Unknown",
+    "source_title": "Prolonged Exposure to Microgravity Reduces Cardiac Contractility and Initiates Remodeling in Drosophila",
     "source_url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7787258/"
   },
   {
     "subject": "Microgravity",
     "relationship": "causes",
     "object": "Muscle Atrophy",
-    "evidence_span": "ler hearts and suggesting abnormal proteostasis. This was examined further on a second flight in which we found dramatically elevated proteasome aggregates co-localizing with increased amyloid and polyQ deposits. Remarkably, in long-QT caus",
-    "source_title": "Unknown",
+    "evidence_span": "This was examined further on a second flight in which we found dramatically elevated proteasome aggregates co-localizing with increased amyloid and polyQ deposits. Remarkably, in long-QT causing sei/hERG mutants, proteasomal gene expression",
+    "source_title": "Prolonged Exposure to Microgravity Reduces Cardiac Contractility and Initiates Remodeling in Drosophila",
     "source_url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7787258/"
   },
   {
     "subject": "Microgravity",
     "relationship": "affects",
     "object": "Gene Expression",
-    "evidence_span": "ler hearts and suggesting abnormal proteostasis. This was examined further on a second flight in which we found dramatically elevated proteasome aggregates co-localizing with increased amyloid and polyQ deposits. Remarkably, in long-QT caus",
-    "source_title": "Unknown",
+    "evidence_span": "This was examined further on a second flight in which we found dramatically elevated proteasome aggregates co-localizing with increased amyloid and polyQ deposits. Remarkably, in long-QT causing sei/hERG mutants, proteasomal gene expression",
+    "source_title": "Prolonged Exposure to Microgravity Reduces Cardiac Contractility and Initiates Remodeling in Drosophila",
     "source_url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7787258/"
   },
   {
@@ -236,7 +236,7 @@
     "relationship": "causes",
     "object": "Bone Loss",
     "evidence_span": "Long-duration spaceflight creates a variety of stresses due to the unique environment, which can lead to compromised functioning of the skeletal and immune systems. However, the mechanisms by which organisms respond to this stress remain un",
-    "source_title": "Unknown",
+    "source_title": "Microgravity Stress: Bone and Connective Tissue",
     "source_url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC11579474/"
   },
   {
@@ -244,7 +244,7 @@
     "relationship": "affects",
     "object": "Immune Response",
     "evidence_span": "Long-duration spaceflight creates a variety of stresses due to the unique environment, which can lead to compromised functioning of the skeletal and immune systems. However, the mechanisms by which organisms respond to this stress remain un",
-    "source_title": "Unknown",
+    "source_title": "Microgravity Stress: Bone and Connective Tissue",
     "source_url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC11579474/"
   },
   {
@@ -252,39 +252,39 @@
     "relationship": "affects",
     "object": "Gene Expression",
     "evidence_span": "Long-duration spaceflight creates a variety of stresses due to the unique environment, which can lead to compromised functioning of the skeletal and immune systems. However, the mechanisms by which organisms respond to this stress remain un",
-    "source_title": "Unknown",
+    "source_title": "Microgravity Stress: Bone and Connective Tissue",
     "source_url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC11579474/"
   },
   {
     "subject": "Microgravity",
     "relationship": "causes",
     "object": "Bone Loss",
-    "evidence_span": "rogravity-induced changes in some osteoblast and osteoclast marker gene expression. Thymus atrophy induced by microgravity was half recovered by both 1 g and 1/6 g, but gene expression changes were not fully recovered by 1/6 g. While no his",
-    "source_title": "Unknown",
+    "evidence_span": "Thymus atrophy induced by microgravity was half recovered by both 1 g and 1/6 g, but gene expression changes were not fully recovered by 1/6 g. While no histological changes were observed due to low gravity, alterations in gene expression w",
+    "source_title": "Microgravity Stress: Bone and Connective Tissue",
     "source_url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC11579474/"
   },
   {
     "subject": "Microgravity",
     "relationship": "affects",
     "object": "Gene Expression",
-    "evidence_span": "rogravity-induced changes in some osteoblast and osteoclast marker gene expression. Thymus atrophy induced by microgravity was half recovered by both 1 g and 1/6 g, but gene expression changes were not fully recovered by 1/6 g. While no his",
-    "source_title": "Unknown",
+    "evidence_span": "Thymus atrophy induced by microgravity was half recovered by both 1 g and 1/6 g, but gene expression changes were not fully recovered by 1/6 g. While no histological changes were observed due to low gravity, alterations in gene expression w",
+    "source_title": "Microgravity Stress: Bone and Connective Tissue",
     "source_url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC11579474/"
   },
   {
     "subject": "Microgravity",
     "relationship": "causes",
-    "object": "Muscle Atrophy",
-    "evidence_span": "ndlimb were also performed.ResultsReductions in the multifrequency phase-slope parameter were observed for both the space flight and HLU cohorts compared to their respective controls. For ground control and spaceflight groups, the values we",
-    "source_title": "Unknown",
+    "object": "Bone Loss",
+    "evidence_span": "Quantitative microscopy and areal bone mineral density (aBMD) measurements of the hindlimb were also performed.ResultsReductions in the multifrequency phase-slope parameter were observed for both the space flight and HLU cohorts compared to",
+    "source_title": "Spaceflight and hind limb unloading induce similar changes in electrical impedance characteristics of mouse gastrocnemius muscle",
     "source_url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4653813/"
   },
   {
     "subject": "Microgravity",
     "relationship": "causes",
     "object": "Muscle Atrophy",
-    "evidence_span": "muscle disuse secondary to immobilization or microgravity.",
-    "source_title": "Unknown",
+    "evidence_span": "Quantitative microscopy and areal bone mineral density (aBMD) measurements of the hindlimb were also performed.ResultsReductions in the multifrequency phase-slope parameter were observed for both the space flight and HLU cohorts compared to",
+    "source_title": "Spaceflight and hind limb unloading induce similar changes in electrical impedance characteristics of mouse gastrocnemius muscle",
     "source_url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4653813/"
   },
   {
@@ -292,7 +292,15 @@
     "relationship": "causes",
     "object": "Bone Loss",
     "evidence_span": "Disuse-induced bone loss is seen following spinal cord injury, prolonged bed rest, and exposure to microgravity. We performed whole transcriptomic profiling of cortical bone using RNA sequencing (RNAseq) and RNA molecular barcoding (NanoStr",
-    "source_title": "Unknown",
+    "source_title": "RNAseq and RNA molecular barcoding reveal differential gene expression in cortical bone following hindlimb unloading in female mice",
     "source_url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8509868/"
+  },
+  {
+    "subject": "Space Radiation",
+    "relationship": "causes",
+    "object": "DNA Damage",
+    "evidence_span": "Low linear energy transfer (LET) gamma rays and high LET HZE (high atomic weight, high energy) particles act as powerful mutagens in both plants and animals. DNA damage generated by HZE particles is more densely clustered than that generate",
+    "source_title": "Genomic stability in response to high versus low linear energy transfer radiation in Arabidopsis thaliana",
+    "source_url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4033213/"
   }
 ]
