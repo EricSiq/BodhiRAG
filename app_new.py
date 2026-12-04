@@ -189,14 +189,14 @@ def query_bodhirag(
     Implements answer format from FRONTEND_UX_DESIGN.md
     """
     if not query or not query.strip():
-        yield history or [], "*Please enter a question.*", None, ""
+        yield history or [], history or [], "*Please enter a question.*", None, "", "*Graph paths will appear here after a query.*"
         return
 
     history = history or []
 
     # Show loading message
     history.append((query, "Searching knowledge base..."))
-    yield history, "", None, ""
+    yield history, history, "", None, "", "*Searching graph paths...*"
 
     try:
         # Update health
@@ -219,7 +219,7 @@ def query_bodhirag(
             vs_connector.initialize_store()
 
         # Execute retrieval
-        result = agent.route_query(query, use_kg, use_vector)
+        result = agent.route_query(query, use_kg, use_vector, n_results=int(max_results))
         answer = result["final_answer"]
         kg_results = result["kg_results"]
         vs_results = result["vs_results"]
@@ -275,15 +275,18 @@ def query_bodhirag(
         # Update history with complete answer
         history[-1] = (query, complete_answer)
 
+        # Build textual graph path disclosure
+        graph_paths_md = evidence_formatter.format_graph_path_disclosure(kg_results)
+
         if use_kg:
             kg_connector.close()
 
-        yield history, evidence_md, kg_fig, stats_text
+        yield history, history, evidence_md, kg_fig, stats_text, graph_paths_md
 
     except Exception as e:
         logger.error(f"Query failed: {e}", exc_info=True)
         history[-1] = (query, f"Error: {str(e)}\n\nPlease try again or check the logs.")
-        yield history, "", None, ""
+        yield history, history, "", None, "", "*Graph paths unavailable due to error.*"
 
         if use_kg:
             try:
@@ -987,13 +990,13 @@ with gr.Blocks(
             submit_btn.click(
                 fn=query_bodhirag,
                 inputs=[query_input, mode_selector, chat_history, advanced_kg, advanced_vector, max_results],
-                outputs=[chatbot, source_display, kg_plot, stats_display],
+                outputs=[chatbot, chat_history, source_display, kg_plot, stats_display, graph_path_text],
             )
 
             query_input.submit(
                 fn=query_bodhirag,
                 inputs=[query_input, mode_selector, chat_history, advanced_kg, advanced_vector, max_results],
-                outputs=[chatbot, source_display, kg_plot, stats_display],
+                outputs=[chatbot, chat_history, source_display, kg_plot, stats_display, graph_path_text],
             )
 
             def clear_chat():

@@ -81,6 +81,7 @@ class HybridRAGAgent:
         query: str,
         use_kg: bool = True,
         use_vector: bool = True,
+        n_results: int = 5,
     ) -> dict:
         """
         Route a query and return a full result dict including LLM answer.
@@ -112,7 +113,7 @@ class HybridRAGAgent:
 
         if use_vector:
             t1 = time.time()
-            vs_results = self.execute_vs_retrieval(query, n_results=5)
+            vs_results = self.execute_vs_retrieval(query, n_results=n_results)
             vs_time = time.time() - t1
 
         t2 = time.time()
