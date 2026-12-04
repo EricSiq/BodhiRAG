@@ -10,6 +10,22 @@
   {
     "subject": "Microgravity",
     "relationship": "affects",
+    "object": "Osteoclast Activity",
+    "evidence_span": "Bone is a dynamically remodeled tissue that requires gravity-mediated mechanical stimulation for maintenance of mineral content and structure. Homeostasis in bone occurs through a balance in the activities and signaling of osteoclasts, oste",
+    "source_title": "Microgravity induces pelvic bone loss through osteoclastic activity, osteocytic osteolysis, and osteoblastic cell cycle inhibition by CDKN1a/p21",
+    "source_url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3630201/"
+  },
+  {
+    "subject": "Microgravity",
+    "relationship": "inhibits",
+    "object": "Osteoblast Activity",
+    "evidence_span": "Bone is a dynamically remodeled tissue that requires gravity-mediated mechanical stimulation for maintenance of mineral content and structure. Homeostasis in bone occurs through a balance in the activities and signaling of osteoclasts, oste",
+    "source_title": "Microgravity induces pelvic bone loss through osteoclastic activity, osteocytic osteolysis, and osteoblastic cell cycle inhibition by CDKN1a/p21",
+    "source_url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3630201/"
+  },
+  {
+    "subject": "Microgravity",
+    "relationship": "affects",
     "object": "Stem Cells",
     "evidence_span": "Bone is a dynamically remodeled tissue that requires gravity-mediated mechanical stimulation for maintenance of mineral content and structure. Homeostasis in bone occurs through a balance in the activities and signaling of osteoclasts, oste",
     "source_title": "Microgravity induces pelvic bone loss through osteoclastic activity, osteocytic osteolysis, and osteoblastic cell cycle inhibition by CDKN1a/p21",
@@ -25,6 +41,14 @@
   },
   {
     "subject": "Microgravity",
+    "relationship": "affects",
+    "object": "Osteoclast Activity",
+    "evidence_span": "Analysis of the pelvis by \u00b5CT shows decreases in bone volume fraction (BV/TV) of 6.29%, and bone thickness of 11.91%. TRAP-positive osteoclast-covered trabecular bone surfaces also increased in microgravity by 170% (p = 0.004), indicating o",
+    "source_title": "Microgravity induces pelvic bone loss through osteoclastic activity, osteocytic osteolysis, and osteoblastic cell cycle inhibition by CDKN1a/p21",
+    "source_url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3630201/"
+  },
+  {
+    "subject": "Microgravity",
     "relationship": "causes",
     "object": "Bone Loss",
     "evidence_span": "Expression of matrix metalloproteinases (MMP) 1, 3, and 10 in bone, as measured by RT-qPCR, was also up-regulated in microgravity (+12.94, +2.98 and +16.85 fold respectively, p<0.01), with MMP10 localized to osteocytes, and consistent with ",
@@ -33,8 +57,32 @@
   },
   {
     "subject": "Microgravity",
+    "relationship": "affects",
+    "object": "Osteoclast Activity",
+    "evidence_span": "Expression of matrix metalloproteinases (MMP) 1, 3, and 10 in bone, as measured by RT-qPCR, was also up-regulated in microgravity (+12.94, +2.98 and +16.85 fold respectively, p<0.01), with MMP10 localized to osteocytes, and consistent with ",
+    "source_title": "Microgravity induces pelvic bone loss through osteoclastic activity, osteocytic osteolysis, and osteoblastic cell cycle inhibition by CDKN1a/p21",
+    "source_url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3630201/"
+  },
+  {
+    "subject": "Microgravity",
+    "relationship": "inhibits",
+    "object": "Osteoblast Activity",
+    "evidence_span": "Expression of matrix metalloproteinases (MMP) 1, 3, and 10 in bone, as measured by RT-qPCR, was also up-regulated in microgravity (+12.94, +2.98 and +16.85 fold respectively, p<0.01), with MMP10 localized to osteocytes, and consistent with ",
+    "source_title": "Microgravity induces pelvic bone loss through osteoclastic activity, osteocytic osteolysis, and osteoblastic cell cycle inhibition by CDKN1a/p21",
+    "source_url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3630201/"
+  },
+  {
+    "subject": "Microgravity",
     "relationship": "causes",
     "object": "Bone Loss",
+    "evidence_span": "In conclusion, our findings identify the pelvic and femoral region of the mouse skeleton as an active site of rapid bone loss in microgravity, and indicate that this loss is not limited to osteoclastic degradation. Therefore, this study off",
+    "source_title": "Microgravity induces pelvic bone loss through osteoclastic activity, osteocytic osteolysis, and osteoblastic cell cycle inhibition by CDKN1a/p21",
+    "source_url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3630201/"
+  },
+  {
+    "subject": "Microgravity",
+    "relationship": "affects",
+    "object": "Osteoclast Activity",
     "evidence_span": "In conclusion, our findings identify the pelvic and femoral region of the mouse skeleton as an active site of rapid bone loss in microgravity, and indicate that this loss is not limited to osteoclastic degradation. Therefore, this study off",
     "source_title": "Microgravity induces pelvic bone loss through osteoclastic activity, osteocytic osteolysis, and osteoblastic cell cycle inhibition by CDKN1a/p21",
     "source_url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3630201/"
@@ -242,6 +290,22 @@
   {
     "subject": "Microgravity",
     "relationship": "affects",
+    "object": "Osteoclast Activity",
+    "evidence_span": "Long-duration spaceflight creates a variety of stresses due to the unique environment, which can lead to compromised functioning of the skeletal and immune systems. However, the mechanisms by which organisms respond to this stress remain un",
+    "source_title": "Microgravity Stress: Bone and Connective Tissue",
+    "source_url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC11579474/"
+  },
+  {
+    "subject": "Microgravity",
+    "relationship": "inhibits",
+    "object": "Osteoblast Activity",
+    "evidence_span": "Long-duration spaceflight creates a variety of stresses due to the unique environment, which can lead to compromised functioning of the skeletal and immune systems. However, the mechanisms by which organisms respond to this stress remain un",
+    "source_title": "Microgravity Stress: Bone and Connective Tissue",
+    "source_url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC11579474/"
+  },
+  {
+    "subject": "Microgravity",
+    "relationship": "affects",
     "object": "Immune Response",
     "evidence_span": "Long-duration spaceflight creates a variety of stresses due to the unique environment, which can lead to compromised functioning of the skeletal and immune systems. However, the mechanisms by which organisms respond to this stress remain un",
     "source_title": "Microgravity Stress: Bone and Connective Tissue",
@@ -296,11 +360,387 @@
     "source_url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8509868/"
   },
   {
+    "subject": "Spaceflight",
+    "relationship": "affects",
+    "object": "Gut Microbiome",
+    "evidence_span": "Forty-nine species were shared, representing 49% and 12% of the human and environmental microbiome diversity, respectively. These findings reveal the microbiota which significantly altered in relative abundance throughout confinement, inclu",
+    "source_title": "Reanalysis of the Mars500 experiment reveals common gut microbiome alterations in astronauts induced by long-duration confinement",
+    "source_url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8099722/"
+  },
+  {
     "subject": "Space Radiation",
     "relationship": "causes",
     "object": "DNA Damage",
     "evidence_span": "Low linear energy transfer (LET) gamma rays and high LET HZE (high atomic weight, high energy) particles act as powerful mutagens in both plants and animals. DNA damage generated by HZE particles is more densely clustered than that generate",
     "source_title": "Genomic stability in response to high versus low linear energy transfer radiation in Arabidopsis thaliana",
     "source_url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4033213/"
+  },
+  {
+    "subject": "Space Radiation",
+    "relationship": "causes",
+    "object": "DNA Damage",
+    "evidence_span": "Spaceflight is associated with systemic effects, including central nervous system syndromes. To understand the effects from spaceflight syndromes, mouse spinal and ocular tissue were exposed to experimentally calculated galactic cosmic radi",
+    "source_title": "Antagomirs drive diverging DNA damage repair and stress responses in spine versus eyes during simulated spaceflight.",
+    "source_url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC13770605/"
+  },
+  {
+    "subject": "Microgravity",
+    "relationship": "affects",
+    "object": "Gene Expression",
+    "evidence_span": "Spaceflight is associated with systemic effects, including central nervous system syndromes. To understand the effects from spaceflight syndromes, mouse spinal and ocular tissue were exposed to experimentally calculated galactic cosmic radi",
+    "source_title": "Antagomirs drive diverging DNA damage repair and stress responses in spine versus eyes during simulated spaceflight.",
+    "source_url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC13770605/"
+  },
+  {
+    "subject": "Space Radiation",
+    "relationship": "affects",
+    "object": "Gene Expression",
+    "evidence_span": "Spaceflight is associated with systemic effects, including central nervous system syndromes. To understand the effects from spaceflight syndromes, mouse spinal and ocular tissue were exposed to experimentally calculated galactic cosmic radi",
+    "source_title": "Antagomirs drive diverging DNA damage repair and stress responses in spine versus eyes during simulated spaceflight.",
+    "source_url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC13770605/"
+  },
+  {
+    "subject": "Microgravity",
+    "relationship": "causes",
+    "object": "Oxidative Stress",
+    "evidence_span": "As biomedical research in space expands, microgravity and spaceflight-associated stressors are revealing cellular responses that may provide new insights into rare and severe metabolic and congenital disorders. Human induced pluripotent ste",
+    "source_title": "Human induced pluripotent stem cells and organoid models in space for investigating severe pediatric metabolic and congenital disorders.",
+    "source_url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC13685790/"
+  },
+  {
+    "subject": "Microgravity",
+    "relationship": "affects",
+    "object": "Stem Cells",
+    "evidence_span": "As biomedical research in space expands, microgravity and spaceflight-associated stressors are revealing cellular responses that may provide new insights into rare and severe metabolic and congenital disorders. Human induced pluripotent ste",
+    "source_title": "Human induced pluripotent stem cells and organoid models in space for investigating severe pediatric metabolic and congenital disorders.",
+    "source_url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC13685790/"
+  },
+  {
+    "subject": "Microgravity",
+    "relationship": "affects",
+    "object": "Gene Expression",
+    "evidence_span": "As biomedical research in space expands, microgravity and spaceflight-associated stressors are revealing cellular responses that may provide new insights into rare and severe metabolic and congenital disorders. Human induced pluripotent ste",
+    "source_title": "Human induced pluripotent stem cells and organoid models in space for investigating severe pediatric metabolic and congenital disorders.",
+    "source_url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC13685790/"
+  },
+  {
+    "subject": "Bone Loss",
+    "relationship": "mitigated_by",
+    "object": "Exercise Countermeasure",
+    "evidence_span": "Disuse rapidly disrupts musculoskeletal homeostasis by uncoupling bone turnover and inducing muscle anabolic resistance. These changes are accompanied by alterations in myokine and osteokine signalling, including increased myostatin, reduce",
+    "source_title": "Musculoskeletal decay and bone-muscle crosstalk during physical disuse: Mechanisms and integrated countermeasures.",
+    "source_url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC13618863/"
+  },
+  {
+    "subject": "Microgravity",
+    "relationship": "affects",
+    "object": "Immune Response",
+    "evidence_span": "Mechanistically, LA can be taken up by the hippocampus under NG conditions, and then block inflammatory microglial activation by interacting with signal transducer and activator of transcription 1 (STAT1) and inhibiting its phosphorylation ",
+    "source_title": "Simulated microgravity induces cerebral dysfunction by disturbing protective microbiota-metabolite-microglia signaling across the gut\u2012brain ax is .",
+    "source_url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12931916/"
+  },
+  {
+    "subject": "Microgravity",
+    "relationship": "affects",
+    "object": "Immune Response",
+    "evidence_span": "Crewed exploration beyond low Earth orbit, from the return of humans to the Moon to eventual missions to Mars, will expose astronauts to longer periods of isolation, higher radiation exposure, and more limited medical resupply than any prev",
+    "source_title": "Skin in Deep Space: Dermatological Challenges of Long-Duration Lunar and Mars Exploration Missions.",
+    "source_url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC13815260/"
+  },
+  {
+    "subject": "Space Radiation",
+    "relationship": "causes",
+    "object": "DNA Damage",
+    "evidence_span": "Multi-omic analysis of skin from the Inspiration4 crew and other missions provides preliminary molecular evidence of barrier disruption, inflammation, and DNA damage responses, with many changes returning toward baseline after return. Radia",
+    "source_title": "Skin in Deep Space: Dermatological Challenges of Long-Duration Lunar and Mars Exploration Missions.",
+    "source_url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC13815260/"
+  },
+  {
+    "subject": "Spaceflight",
+    "relationship": "affects",
+    "object": "Telomere Length",
+    "evidence_span": "The physiological decline in bone mass observed in astronauts during spaceflight and in bedridden patients on Earth shares prominent similarities associated with age-related osteoporosis, suggesting that mechanical unloading may accelerate ",
+    "source_title": "Mechanical Unloading Disrupts MACF1-Mediated Telomere Homeostasis to Drive Osteocyte Senescence and Bone Loss.",
+    "source_url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC13811985/"
+  },
+  {
+    "subject": "Space Radiation",
+    "relationship": "causes",
+    "object": "Oxidative Stress",
+    "evidence_span": "Long-duration space travel is anticipated to be associated with vision changes. The retina is responsible for relaying visual cues to the brain. Retinal neurons are especially vulnerable to changes in the space environment due to their susc",
+    "source_title": "Coenzyme Q10 Modulates Stress Responses to Simulated Galactic Cosmic Radiation in Human Retinal Organoids.",
+    "source_url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC13802391/"
+  },
+  {
+    "subject": "Space Radiation",
+    "relationship": "causes",
+    "object": "Oxidative Stress",
+    "evidence_span": "Galactosemia is a rare inherited autosomal recessive metabolic disorder characterized by the inability to properly metabolize galactose, a sugar primarily derived from lactose in milk. Caused by mutations of the GALT gene, the classical gal",
+    "source_title": "Response of Fibroblasts from Galactosemia to Ionizing Radiation: An Exploratory Study of the Impact of Galactose on the Nucleo-Shuttling of the ATM Protein Kinase.",
+    "source_url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC13800518/"
+  },
+  {
+    "subject": "Microgravity",
+    "relationship": "affects",
+    "object": "Gene Expression",
+    "evidence_span": "Background : The health of astronauts and success of space missions are contingent on resilience to the cumulative stressors of the space environment, including radiation, isolation, confinement and microgravity. While these factors are kno",
+    "source_title": "T Cell Transcriptomes Are Dynamically Modulated by Microgravity In Vivo Along Core Gene Networks and Key Molecular Pathways.",
+    "source_url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC13761565/"
+  },
+  {
+    "subject": "Space Radiation",
+    "relationship": "affects",
+    "object": "Gene Expression",
+    "evidence_span": "Background : The health of astronauts and success of space missions are contingent on resilience to the cumulative stressors of the space environment, including radiation, isolation, confinement and microgravity. While these factors are kno",
+    "source_title": "T Cell Transcriptomes Are Dynamically Modulated by Microgravity In Vivo Along Core Gene Networks and Key Molecular Pathways.",
+    "source_url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC13761565/"
+  },
+  {
+    "subject": "Microgravity",
+    "relationship": "affects",
+    "object": "Gene Expression",
+    "evidence_span": "Results : Ground-based SMG induces widespread deregulation of gene-regulatory circuitry within T lymphocytes. SMG is associated with transcriptome shifts in several key molecular pathways in vivo including those involved in cell proliferati",
+    "source_title": "T Cell Transcriptomes Are Dynamically Modulated by Microgravity In Vivo Along Core Gene Networks and Key Molecular Pathways.",
+    "source_url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC13761565/"
+  },
+  {
+    "subject": "Space Radiation",
+    "relationship": "causes",
+    "object": "Oxidative Stress",
+    "evidence_span": "As deep-space exploration advances, the health effects of the space environment have become a critical concern. Zebrafish ( Danio rerio ) have emerged as a valuable vertebrate model for space biology owing to their genetic tractability, opt",
+    "source_title": "Zebrafish as a Model Organism in Space Biology Research.",
+    "source_url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC13761556/"
+  },
+  {
+    "subject": "Microgravity",
+    "relationship": "causes",
+    "object": "Bone Loss",
+    "evidence_span": "Radiation induces cardiac dysfunction, neurobehavioral deficits, skeletal deformation, ocular damage, and reproductive toxicity, often through oxidative stress, apoptosis, and dysregulated signaling pathways. Microgravity and hypergravity p",
+    "source_title": "Zebrafish as a Model Organism in Space Biology Research.",
+    "source_url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC13761556/"
+  },
+  {
+    "subject": "Space Radiation",
+    "relationship": "causes",
+    "object": "Oxidative Stress",
+    "evidence_span": "Radiation induces cardiac dysfunction, neurobehavioral deficits, skeletal deformation, ocular damage, and reproductive toxicity, often through oxidative stress, apoptosis, and dysregulated signaling pathways. Microgravity and hypergravity p",
+    "source_title": "Zebrafish as a Model Organism in Space Biology Research.",
+    "source_url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC13761556/"
+  },
+  {
+    "subject": "Microgravity",
+    "relationship": "causes",
+    "object": "Oxidative Stress",
+    "evidence_span": "Radiation induces cardiac dysfunction, neurobehavioral deficits, skeletal deformation, ocular damage, and reproductive toxicity, often through oxidative stress, apoptosis, and dysregulated signaling pathways. Microgravity and hypergravity p",
+    "source_title": "Zebrafish as a Model Organism in Space Biology Research.",
+    "source_url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC13761556/"
+  },
+  {
+    "subject": "Space Radiation",
+    "relationship": "causes",
+    "object": "DNA Damage",
+    "evidence_span": "High-charge and high-energy (HZE) particles, including iron (Fe) ions, are an important component of space-relevant radiation and induce complex DNA damage that can lead to genomic instability. Ataxia telangiectasia mutated (ATM) is a centr",
+    "source_title": "Atm deficiency enhances the induction and persistence of Fe-ion-induced cytogenetic damage in mouse splenocytes.",
+    "source_url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC13821206/"
+  },
+  {
+    "subject": "Space Radiation",
+    "relationship": "causes",
+    "object": "DNA Damage",
+    "evidence_span": "Although aberration frequencies declined between 24 h and 30 days, residual aberrations persisted in Atm-/- splenocytes. These findings demonstrate that ATM plays a critical role in suppressing both the induction and persistence of low-dose",
+    "source_title": "Atm deficiency enhances the induction and persistence of Fe-ion-induced cytogenetic damage in mouse splenocytes.",
+    "source_url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC13821206/"
+  },
+  {
+    "subject": "Microgravity",
+    "relationship": "affects",
+    "object": "Immune Response",
+    "evidence_span": "Microgravity (\u03bcG) and space radiation are major environmental stressors leading to immune dysfunction in astronauts, but the mechanisms governing humoral immunity and effective interventions remain unclear. In this study, we used a high-thr",
+    "source_title": "Autoantibody Reactome Profiling Reveals Distinct Humoral Immune Signatures Induced by Simulated Microgravity, Radiation, and Combined Exposure in Mice.",
+    "source_url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC13691153/"
+  },
+  {
+    "subject": "Space Radiation",
+    "relationship": "causes",
+    "object": "DNA Damage",
+    "evidence_span": "We further established a global autoantibody landscape for mice under \u03bcG, 1 Gy, 5 Gy and \u03bcG & 1 Gy. Autoantibody targets altered under \u03bcG were enriched for cardiovascular-associated proteins, whereas proton irradiation-associated targets we",
+    "source_title": "Autoantibody Reactome Profiling Reveals Distinct Humoral Immune Signatures Induced by Simulated Microgravity, Radiation, and Combined Exposure in Mice.",
+    "source_url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC13691153/"
+  },
+  {
+    "subject": "Space Radiation",
+    "relationship": "affects",
+    "object": "Gene Expression",
+    "evidence_span": "The long-term space missions and helium ion ( 4 He) radiotherapy require assessing of the consequences on the central nervous system. This study investigated the effects of total-body irradiation with 2 Gy helium ions on the brain of male B",
+    "source_title": "Impact of Helium Ions on Mouse Behavior, Memory, Microglia, and Blood Metabolome.",
+    "source_url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC13701629/"
+  },
+  {
+    "subject": "Space Radiation",
+    "relationship": "affects",
+    "object": "Gene Expression",
+    "evidence_span": "Gene expression analysis revealed a complex response, including a mixed neuroimmune activation profile, altered expression of redox-related genes, and downregulation of key defense genes. Metabolomics identified changes in 19 plasma metabol",
+    "source_title": "Impact of Helium Ions on Mouse Behavior, Memory, Microglia, and Blood Metabolome.",
+    "source_url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC13701629/"
+  },
+  {
+    "subject": "Microgravity",
+    "relationship": "affects",
+    "object": "Cardiovascular System",
+    "evidence_span": "Human space exploration exposes astronauts to environmental stressors including microgravity (\u00b5g) and ionizing radiation, which may adversely affect cardiovascular health. Human induced pluripotent stem cell (hiPSC)-derived cardiac organoid",
+    "source_title": "Ambient Temperature Preservation Supports Recovery of Beating Capacity in Human Cardiac Organoids After Exposure to Simulated Space Stressors.",
+    "source_url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC13665183/"
+  },
+  {
+    "subject": "Microgravity",
+    "relationship": "affects",
+    "object": "Stem Cells",
+    "evidence_span": "Human space exploration exposes astronauts to environmental stressors including microgravity (\u00b5g) and ionizing radiation, which may adversely affect cardiovascular health. Human induced pluripotent stem cell (hiPSC)-derived cardiac organoid",
+    "source_title": "Ambient Temperature Preservation Supports Recovery of Beating Capacity in Human Cardiac Organoids After Exposure to Simulated Space Stressors.",
+    "source_url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC13665183/"
+  },
+  {
+    "subject": "Space Radiation",
+    "relationship": "causes",
+    "object": "Oxidative Stress",
+    "evidence_span": "Specifically, an in vivo model of proton radiation-induced cognitive injury was constructed using C57BL/6J mice (male), and an in vitro radiation injury model was established with HT22 hippocampal neuronal cells to systematically investigat",
+    "source_title": "Proton Radiation-Induced Cognitive Impairment via Disruption of Hippocampal Neuronal Mitophagic Homeostasis.",
+    "source_url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC13604058/"
+  },
+  {
+    "subject": "Space Radiation",
+    "relationship": "causes",
+    "object": "Oxidative Stress",
+    "evidence_span": "Proton radiation induced oxidative stress in hippocampal neurons. Hyperactivation of mTORC1 inhibited the kinase activity of ULK1 by phosphorylating its Ser757 residue and downregulated ULK1 protein levels, resulting in mitophagy dysfunctio",
+    "source_title": "Proton Radiation-Induced Cognitive Impairment via Disruption of Hippocampal Neuronal Mitophagic Homeostasis.",
+    "source_url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC13604058/"
+  },
+  {
+    "subject": "Microgravity",
+    "relationship": "causes",
+    "object": "Bone Loss",
+    "evidence_span": "Exposure to space environment factors, including microgravity unloading and space radiation, is well-known to be associated with rapid bone loss in mammals, but significant questions remain about mechanistic aspects of this process. Specifi",
+    "source_title": "37-Day Microgravity Exposure in 16-Week Female C57BL/6J Mice is Associated with Weight Bearing Site-Specific Bone Loss",
+    "source_url": "https://ntrs.nasa.gov/citations/20230010144"
+  },
+  {
+    "subject": "Microgravity",
+    "relationship": "affects",
+    "object": "Osteoclast Activity",
+    "evidence_span": "Exposure to space environment factors, including microgravity unloading and space radiation, is well-known to be associated with rapid bone loss in mammals, but significant questions remain about mechanistic aspects of this process. Specifi",
+    "source_title": "37-Day Microgravity Exposure in 16-Week Female C57BL/6J Mice is Associated with Weight Bearing Site-Specific Bone Loss",
+    "source_url": "https://ntrs.nasa.gov/citations/20230010144"
+  },
+  {
+    "subject": "Microgravity",
+    "relationship": "inhibits",
+    "object": "Osteoblast Activity",
+    "evidence_span": "Exposure to space environment factors, including microgravity unloading and space radiation, is well-known to be associated with rapid bone loss in mammals, but significant questions remain about mechanistic aspects of this process. Specifi",
+    "source_title": "37-Day Microgravity Exposure in 16-Week Female C57BL/6J Mice is Associated with Weight Bearing Site-Specific Bone Loss",
+    "source_url": "https://ntrs.nasa.gov/citations/20230010144"
+  },
+  {
+    "subject": "Microgravity",
+    "relationship": "causes",
+    "object": "Bone Loss",
+    "evidence_span": "Likewise cellular tissue loss mechanisms in space may include changes to mineral homeostasis by activation of bone degradation by osteoclasts, or inhibition of bone formation by osteoblasts, and be caused by microgravity mechanical unloadin",
+    "source_title": "37-Day Microgravity Exposure in 16-Week Female C57BL/6J Mice is Associated with Weight Bearing Site-Specific Bone Loss",
+    "source_url": "https://ntrs.nasa.gov/citations/20230010144"
+  },
+  {
+    "subject": "Microgravity",
+    "relationship": "affects",
+    "object": "Osteoclast Activity",
+    "evidence_span": "Likewise cellular tissue loss mechanisms in space may include changes to mineral homeostasis by activation of bone degradation by osteoclasts, or inhibition of bone formation by osteoblasts, and be caused by microgravity mechanical unloadin",
+    "source_title": "37-Day Microgravity Exposure in 16-Week Female C57BL/6J Mice is Associated with Weight Bearing Site-Specific Bone Loss",
+    "source_url": "https://ntrs.nasa.gov/citations/20230010144"
+  },
+  {
+    "subject": "Microgravity",
+    "relationship": "inhibits",
+    "object": "Osteoblast Activity",
+    "evidence_span": "Likewise cellular tissue loss mechanisms in space may include changes to mineral homeostasis by activation of bone degradation by osteoclasts, or inhibition of bone formation by osteoblasts, and be caused by microgravity mechanical unloadin",
+    "source_title": "37-Day Microgravity Exposure in 16-Week Female C57BL/6J Mice is Associated with Weight Bearing Site-Specific Bone Loss",
+    "source_url": "https://ntrs.nasa.gov/citations/20230010144"
+  },
+  {
+    "subject": "Microgravity",
+    "relationship": "causes",
+    "object": "Bone Loss",
+    "evidence_span": "Spaceflight, however, did negatively affect both cortical and trabecular bone properties of the proximal tibia load-bearing site. We hypothesize that this may be due to loading associated with increased physical activity in the second half ",
+    "source_title": "Murine Spine Composition and Mechanics are Maintained After 30-Days of Spaceflight",
+    "source_url": "https://ntrs.nasa.gov/citations/20230010143"
+  },
+  {
+    "subject": "Space Radiation",
+    "relationship": "causes",
+    "object": "Oxidative Stress",
+    "evidence_span": "Those dose effects that were observed were primarily in cytokine expression and less so in behavioral measurements. Further studies will investigate if radiation, microgravity and social isolation combine synergistically to trigger an oxida",
+    "source_title": "Effects Of Five-Ion Galactic Cosmic Radiation Simulation On Immune Function, Brain, And Behavior In Male And Female Mice",
+    "source_url": "https://ntrs.nasa.gov/citations/20230015099"
+  },
+  {
+    "subject": "Microgravity",
+    "relationship": "causes",
+    "object": "Oxidative Stress",
+    "evidence_span": "Those dose effects that were observed were primarily in cytokine expression and less so in behavioral measurements. Further studies will investigate if radiation, microgravity and social isolation combine synergistically to trigger an oxida",
+    "source_title": "Effects Of Five-Ion Galactic Cosmic Radiation Simulation On Immune Function, Brain, And Behavior In Male And Female Mice",
+    "source_url": "https://ntrs.nasa.gov/citations/20230015099"
+  },
+  {
+    "subject": "Microgravity",
+    "relationship": "affects",
+    "object": "Immune Response",
+    "evidence_span": "Those dose effects that were observed were primarily in cytokine expression and less so in behavioral measurements. Further studies will investigate if radiation, microgravity and social isolation combine synergistically to trigger an oxida",
+    "source_title": "Effects Of Five-Ion Galactic Cosmic Radiation Simulation On Immune Function, Brain, And Behavior In Male And Female Mice",
+    "source_url": "https://ntrs.nasa.gov/citations/20230015099"
+  },
+  {
+    "subject": "Spaceflight",
+    "relationship": "affects",
+    "object": "Gut Microbiome",
+    "evidence_span": "The goal of the Spaceflight Standard Measures project is to ensure that a set of measures, representing the Human Research Program\u2019s key risks and acquired with minimal impact on time and resources, is consistently captured from crewmembers",
+    "source_title": "Standard Measures During Spaceflight",
+    "source_url": "https://ntrs.nasa.gov/citations/20230014025"
+  },
+  {
+    "subject": "Space Radiation",
+    "relationship": "causes",
+    "object": "Oxidative Stress",
+    "evidence_span": "With the advancement of crewed deep-space missions, Bioregenerative Life Support Systems (BLSS) for lunar bases face stresses from lunar environmental factors. While microgravity and radiation are well-studied, the low-magnetic field's effe",
+    "source_title": "Positive effects and mechanisms of simulated lunar low-magnetic environment on earthworm-improved lunar soil simulant as a cultivation substrate",
+    "source_url": "https://arxiv.org/abs/2507.03044"
+  },
+  {
+    "subject": "Microgravity",
+    "relationship": "causes",
+    "object": "Oxidative Stress",
+    "evidence_span": "With the advancement of crewed deep-space missions, Bioregenerative Life Support Systems (BLSS) for lunar bases face stresses from lunar environmental factors. While microgravity and radiation are well-studied, the low-magnetic field's effe",
+    "source_title": "Positive effects and mechanisms of simulated lunar low-magnetic environment on earthworm-improved lunar soil simulant as a cultivation substrate",
+    "source_url": "https://arxiv.org/abs/2507.03044"
+  },
+  {
+    "subject": "Microgravity",
+    "relationship": "causes",
+    "object": "Bone Loss",
+    "evidence_span": "Bone degradation, especially for astronauts in microgravity conditions, is crucial for space exploration missions since the lower applied external forces accelerate the diminution in bone stiffness and strength substantially. Although exist",
+    "source_title": "Predicting Bone Degradation Using Vision Transformer and Synthetic Cellular Microstructures Dataset",
+    "source_url": "https://arxiv.org/abs/2312.03133"
+  },
+  {
+    "subject": "Microgravity",
+    "relationship": "causes",
+    "object": "Bone Loss",
+    "evidence_span": "Our deep-learning method, TransVNet, can take in different 3D voxelized images and predict their evolution throughout months utilizing a hybrid 3D-CNN-VisionTransformer autoencoder architecture. Because of limited available experimental dat",
+    "source_title": "Predicting Bone Degradation Using Vision Transformer and Synthetic Cellular Microstructures Dataset",
+    "source_url": "https://arxiv.org/abs/2312.03133"
+  },
+  {
+    "subject": "Microgravity",
+    "relationship": "causes",
+    "object": "Muscle Atrophy",
+    "evidence_span": "The adverse effects of microgravity exposure on mammalian physiology during spaceflight necessitate a deep understanding of the underlying mechanisms to develop effective countermeasures. One such concern is muscle atrophy, which is partly ",
+    "source_title": "Explainable machine learning identifies multi-omics signatures of muscle response to spaceflight in mice",
+    "source_url": "https://arxiv.org/abs/2309.15888"
   }
 ]
