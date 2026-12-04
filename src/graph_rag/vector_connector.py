@@ -36,7 +36,7 @@ class VectorStoreConnector:
         else:
             self.persist_directory = os.environ.get("CHROMA_PATH", _RUNTIME_DIR_DEFAULT)
 
-        # NOTE: do NOT call os.makedirs here — initialize_store() does it
+        # NOTE: do NOT call os.makedirs here: initialize_store() does it
         self.embedding_model: Optional[SentenceTransformer] = None
         self.collection = None
         self.client = None
@@ -121,9 +121,14 @@ class VectorStoreConnector:
     # ------------------------------------------------------------------
 
     def populate_store(self, documents: List[Document]) -> Dict[str, Any]:
-        """Add document chunks to the vector store."""
+        """Add document chunks to the vector store using the configured embedding model."""
+        if not documents:
+            return {"documents_added": 0, "collection_size": self.collection.count() if self.collection else 0}
+
         if self.collection is None:
             self.initialize_store()
+        if self.embedding_model is None:
+            self._initialize_embedding_model()
 
         try:
             doc_texts = []
@@ -141,14 +146,20 @@ class VectorStoreConnector:
                 })
                 ids.append(f"doc_{i}_{doc.metadata.get('doc_id', 'unknown')}")
 
-            self.collection.add(documents=doc_texts, metadatas=metadatas, ids=ids)
+            embeddings = self.embedding_model.encode(doc_texts).tolist()
+            self.collection.upsert(
+                documents=doc_texts,
+                embeddings=embeddings,
+                metadatas=metadatas,
+                ids=ids,
+            )
             count = self.collection.count()
-            logger.info(f"✅ Added {len(documents)} documents: total: {count}")
+            logger.info(f"Added {len(documents)} documents: total: {count}")
 
             return {"documents_added": len(documents), "collection_size": count}
 
         except Exception as e:
-            logger.error(f"❌ Failed to populate vector store: {e}")
+            logger.error(f"Failed to populate vector store: {e}")
             return {"error": str(e), "documents_added": 0}
 
     # ------------------------------------------------------------------
