@@ -253,13 +253,13 @@ def format_status_bar(
     
     # Service state badge
     if not vector_available or vector_count == 0:
-        state_badge = '<span class="badge badge-gray" title="No searchable corpus installed">⚠️ Setup Required</span>'
+        state_badge = '<span class="badge badge-gray" title="No searchable corpus installed">Setup Required</span>'
     elif not generation_available:
-        state_badge = '<span class="badge badge-blue" title="Answer generation unavailable">📚 Evidence Only</span>'
+        state_badge = '<span class="badge badge-blue" title="Answer generation unavailable">Evidence Only</span>'
     elif not graph_available:
-        state_badge = '<span class="badge badge-yellow" title="Graph unavailable, literature search active">📖 Literature Ready</span>'
+        state_badge = '<span class="badge badge-yellow" title="Remote Neo4j unavailable; literature and in-memory graph active">Ready (In-Memory KG)</span>'
     else:
-        state_badge = '<span class="badge badge-green" title="Literature and relationship evidence ready">✅ Ready</span>'
+        state_badge = '<span class="badge badge-green" title="Literature and relationship evidence ready">Ready</span>'
     badges.append(state_badge)
     
     # Vector store badge
@@ -272,8 +272,8 @@ def format_status_bar(
     
     # Model badge
     if generation_available:
-        model_display = "Qwen" if "qwen" in model_name.lower() else "Mistral"
-        badges.append(f'<span class="badge badge-green" title="Answer synthesis active">🤖 {model_display}</span>')
+        model_display = "Qwen 3.5" if "qwen" in model_name.lower() else model_name
+        badges.append(f'<span class="badge badge-green" title="Answer synthesis active">{model_display}</span>')
     
     # Operating mode badge
     mode_labels = {

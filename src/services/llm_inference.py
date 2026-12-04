@@ -1,11 +1,7 @@
 """
 BodhiRAG LLM Service
-Supports both Mistral (current) and Qwen (target) models.
-Implements model configuration from PROJECT_VISION_AND_SCOPE.md
-
-Primary: Qwen Instruct (open weights, local-first)
-Fallback: Mistral-7B via HF Inference API
-Final fallback: Template-based synthesis
+Primary: Qwen 3.5 (Qwen/Qwen3.5-9B-Instruct) via HF Inference API or local weights.
+Final fallback: Template-based synthesis when no token or local model is configured.
 """
 
 import os
@@ -74,10 +70,10 @@ ROUTING_SCHEMA = {
 # ---------------------------------------------------------------------------
 
 def _get_api_url() -> str:
-    """Get the appropriate API URL based on provider."""
-    if LLM_PROVIDER == "qwen" and not QWEN_LOCAL_ENABLED:
-        return HF_API_URL_QWEN
-    return HF_API_URL_MISTRAL
+    """Get the appropriate HF Inference API URL."""
+    if LLM_PROVIDER == "mistral":
+        return HF_API_URL_MISTRAL
+    return HF_API_URL_QWEN
 
 
 def _hf_inference(prompt: str, max_new_tokens: int = 512, temperature: float = 0.3) -> str:
@@ -515,7 +511,7 @@ def get_model_status() -> Dict[str, Any]:
     """Get current model configuration and availability status."""
     return {
         "provider": LLM_PROVIDER,
-        "model": QWEN_MODEL if LLM_PROVIDER == "qwen" else MISTRAL_MODEL,
+        "model": MISTRAL_MODEL if LLM_PROVIDER == "mistral" else QWEN_MODEL,
         "hf_token_set": bool(HF_TOKEN),
         "qwen_local_enabled": QWEN_LOCAL_ENABLED,
         "qwen_local_path": QWEN_LOCAL_PATH if QWEN_LOCAL_ENABLED else None,
