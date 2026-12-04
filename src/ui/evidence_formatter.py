@@ -21,6 +21,14 @@ class EvidenceCard:
         self.metadata = metadata or {}
         self.evidence = evidence
     
+    def _clean_snippet(self, text: str, max_len: int) -> str:
+        cleaned = re.sub(r'\[([^\]]+)\]\([^\)]+\)', r'\1', text or "")
+        cleaned = re.sub(r'#+\s*', '', cleaned)
+        cleaned = " ".join(cleaned.split())
+        if len(cleaned) <= max_len:
+            return cleaned
+        return cleaned[:max_len].rsplit(" ", 1)[0] + "..."
+
     def to_markdown(self) -> str:
         """Format as markdown for Gradio display with enhanced metadata tags and linkouts."""
         md = f"**[{self.card_id}]** "
@@ -29,7 +37,7 @@ class EvidenceCard:
             # Graph relationship
             md += f"**{self.title}**\n"
             if self.evidence:
-                md += f"> *\"{self.evidence[:160]}...\"*\n"
+                md += f"> {self._clean_snippet(self.evidence, 180)}\n"
             src = self.metadata.get("source", "")
             if src:
                 md += f"*(Source: {src})*\n"
@@ -50,7 +58,7 @@ class EvidenceCard:
                 pmc_badge = f" [[Link]]({url})"
             
             md += f"**{self.title[:80]}**{pmc_badge} `(relevance: {score_pct}%)`\n"
-            md += f"> {self.content[:240]}...\n"
+            md += f"> {self._clean_snippet(self.content, 240)}\n"
         
         return md
 
