@@ -87,12 +87,18 @@ class EvidenceFormatter:
         self.graph_cards = []
         
         # Create literature cards
-        seen_titles = set()
+        seen_keys = set()
         for i, doc in enumerate(vs_results[:6], 1):
-            title = doc.get("metadata", {}).get("source_title", "NASA Publication")
-            if title in seen_titles:
+            meta = doc.get("metadata", {}) or {}
+            doc_id = meta.get("doc_id", "")
+            raw_title = meta.get("source_title", "")
+            title = raw_title if raw_title and raw_title != "Unknown" else (
+                f"NASA Publication ({doc_id.replace('PMC_', 'PMC')})" if doc_id else f"NASA Publication #{i}"
+            )
+            dedup_key = doc_id or title
+            if dedup_key in seen_keys:
                 continue
-            seen_titles.add(title)
+            seen_keys.add(dedup_key)
             
             card = EvidenceCard(
                 card_id=f"S{i}",

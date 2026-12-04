@@ -493,7 +493,12 @@ def _template_fallback(query: str, kg_results: list, vs_results: list) -> str:
     if vs_results:
         lines.append("**Key Findings from NASA Literature:**")
         for i, doc in enumerate(vs_results[:3], 1):
-            title = doc.get("metadata", {}).get("source_title", "NASA Publication")
+            meta = doc.get("metadata", {}) or {}
+            raw_title = meta.get("source_title", "")
+            doc_id = meta.get("doc_id", "").replace("PMC_", "PMC")
+            title = raw_title if raw_title and raw_title != "Unknown" else (
+                f"NASA Publication ({doc_id})" if doc_id else f"NASA Publication #{i}"
+            )
             excerpt = _clean_excerpt(doc.get("content", ""), max_len=260)
             lines.append(f"\n**[S{i}] {title}**\n{excerpt}")
 
