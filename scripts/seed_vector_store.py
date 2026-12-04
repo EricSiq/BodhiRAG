@@ -27,12 +27,12 @@ project_root = Path(__file__).parent.parent
 sys.path.insert(0, str(project_root))
 
 # ---- Config ---------------------------------------------------------------
-MAX_DOCS = 60           # number of papers to seed
-CHUNK_SIZE = 800        # characters per chunk
+MAX_DOCS = 80           # number of papers to seed
+CHUNK_SIZE = 900        # target characters per chunk
 PERSIST_DIR = project_root / "data" / "chroma_preseeded"
 CSV_PATH = project_root / "sample_data.csv"
 COLLECTION_NAME = "nasa_publications"
-SLEEP_BETWEEN = 1.5     # seconds between HTTP requests (be polite to PMC)
+SLEEP_BETWEEN = 0.4     # NCBI E-utilities allows up to 3 req/s without key
 # ---------------------------------------------------------------------------
 
 
@@ -116,28 +116,42 @@ def fetch_abstract_from_pmc(url: str) -> str:
 
 
 def chunk_text(text: str, chunk_size: int = CHUNK_SIZE) -> list:
-    """Split text into overlapping chunks."""
+    """Split text into sentence-aligned overlapping chunks."""
+    import re
+    sentences = [s.strip() for s in re.split(r'(?<=[.!?])\s+', " ".join(text.split())) if s.strip()]
+    if not sentences:
+        return []
+
     chunks = []
-    overlap = chunk_size // 5
-    i = 0
-    while i < len(text):
-        chunk = text[i : i + chunk_size]
-        if chunk.strip():
-            chunks.append(chunk)
-        i += chunk_size - overlap
+    current: list = []
+    current_len = 0
+
+    for sent in sentences:
+        if current and current_len + len(sent) + 1 > chunk_size:
+            chunks.append(" ".join(current))
+            # Keep last sentence as overlap if it fits
+            overlap = [current[-1]] if len(current[-1]) < chunk_size // 2 else []
+            current = overlap + [sent]
+            current_len = sum(len(s) + 1 for s in current)
+        else:
+            current.append(sent)
+            current_len += len(sent) + 1
+
+    if current:
+        chunks.append(" ".join(current))
     return chunks
 
 
 def load_csv_publications(csv_path: Path, max_docs: int) -> list:
-    """Load unique (title, url) pairs from the sample CSV."""
+    """Load unique (title, url) pairs from the sample CSV (handling UTF-8 BOM)."""
     records = []
     seen_urls = set()
     try:
-        with open(csv_path, newline="", encoding="utf-8") as f:
+        with open(csv_path, newline="", encoding="utf-8-sig") as f:
             reader = csv.DictReader(f)
             for row in reader:
                 url = row.get("Link", "").strip()
-                title = row.get("Title", "Unknown").strip()
+                title = row.get("Title", "Unknown").strip() or "Unknown"
                 if url.startswith("https://www.ncbi.nlm.nih.gov/pmc/articles/"):
                     if url not in seen_urls:
                         records.append((title, url))
@@ -145,7 +159,7 @@ def load_csv_publications(csv_path: Path, max_docs: int) -> list:
                 if len(records) >= max_docs:
                     break
     except Exception as e:
-        print(f"❌ Failed to read CSV: {e}")
+        print(f"[ERROR] Failed to read CSV: {e}")
     return records
 
 
@@ -183,7 +197,10 @@ def seed_vector_store():
 
     collection = client.create_collection(
         name=COLLECTION_NAME,
-        metadata={"description": "NASA Space Biology Publications (Pre-seeded)"},
+        metadata={
+            "hnsw:space": "cosine",
+            "description": "NASA Space Biology Publications (Pre-seeded)",
+        },
     )
     print(f"[PASS] Created collection: {COLLECTION_NAME}")
 
@@ -217,9 +234,9 @@ def seed_vector_store():
             time.sleep(SLEEP_BETWEEN)
             continue
 
-        # Extract PMC ID
+        # Extract PMC ID cleanly (avoid PMC_PMC duplication)
         pmc_id = url.rstrip("/").split("/")[-1]
-        doc_id = f"PMC_{pmc_id}"
+        doc_id = pmc_id if pmc_id.upper().startswith("PMC") else f"PMC{pmc_id}"
 
         # Chunk the text
         chunks = chunk_text(text)

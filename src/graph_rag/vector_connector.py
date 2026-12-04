@@ -67,7 +67,10 @@ class VectorStoreConnector:
             except Exception:
                 self.collection = self.client.create_collection(
                     name=collection_name,
-                    metadata={"description": "NASA Space Biology Publications"},
+                    metadata={
+                        "hnsw:space": "cosine",
+                        "description": "NASA Space Biology Publications",
+                    },
                 )
                 logger.info(f"✅ Created new collection: {collection_name}")
 
