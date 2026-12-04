@@ -268,7 +268,9 @@ def format_status_bar(
     
     # Graph badge
     if graph_available:
-        badges.append(f'<span class="badge badge-purple" title="Knowledge graph connected">{graph_count:,} relationships</span>')
+        badges.append(f'<span class="badge badge-purple" title="Neo4j knowledge graph connected">{graph_count:,} KG relationships</span>')
+    elif graph_count > 0:
+        badges.append(f'<span class="badge badge-purple" title="In-memory NetworkX knowledge graph active">{graph_count:,} KG relationships (In-Memory)</span>')
     
     # Model badge
     if generation_available:
@@ -283,6 +285,6 @@ def format_status_bar(
         "maintainer_ingest": ("Maintainer", "badge-gold", "Corpus build enabled")
     }
     mode_label, mode_class, mode_title = mode_labels.get(operating_mode, ("Demo", "badge-blue", ""))
-    badges.append(f'<span class="badge {mode_class}" title="{mode_title}">⚙️ {mode_label} Mode</span>')
+    badges.append(f'<span class="badge {mode_class}" title="{mode_title}">{mode_label} Mode</span>')
     
     return f'<div class="status-bar">{"".join(badges)}</div>'
