@@ -45,6 +45,8 @@ class TestVectorStoreConnector(unittest.TestCase):
                         "source_url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC111222/",
                         "doc_id": "PMC_111222",
                         "chunk_id": "chunk_000",
+                        "source_db": "Europe PMC",
+                        "pub_year": "2025",
                     },
                 )
             ]
@@ -62,6 +64,8 @@ class TestVectorStoreConnector(unittest.TestCase):
             pubs = vs.list_indexed_publications()
             self.assertEqual(len(pubs), 1)
             self.assertEqual(pubs[0]["pmc_id"], "111222")
+            self.assertEqual(pubs[0]["source_db"], "Europe PMC")
+            self.assertEqual(pubs[0]["pub_year"], "2025")
             self.assertEqual(pubs[0]["chunks"], 1)
 
             filtered = vs.list_indexed_publications(query_filter="osteoblast")

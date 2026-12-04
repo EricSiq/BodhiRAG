@@ -106,11 +106,14 @@ class TestEvidenceFormatter(unittest.TestCase):
                 "source_title": "Spaceflight Bone Study",
                 "source_url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC999999/",
                 "doc_id": "PMC_999999",
+                "source_db": "Europe PMC",
+                "pub_year": "2025",
             },
             "score": 0.88,
         }]
         md = formatter.format_retrieval_results(kg, vs, route="hybrid")
         self.assertIn("PMC999999", md)
+        self.assertIn("Europe PMC | 2025", md)
         self.assertIn("relevance: 88%", md)
         self.assertIn("Microgravity", md)
 
