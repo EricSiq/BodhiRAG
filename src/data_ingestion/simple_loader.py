@@ -3,7 +3,8 @@ Simple document loader for Hugging Face Spaces
 Fallback when langchain_docling is not available
 """
 
-import requests
+from src.core.security import safe_http_get
+from src.data_ingestion.quality_filter import chunk_sentences
 from bs4 import BeautifulSoup
 from typing import List
 from langchain_core.documents import Document
@@ -33,7 +34,7 @@ def load_document_from_url(url: str, title: str, doc_id: str, chunk_size: int = 
         pmcid = pmcid_match.group(1)
         eutils_url = f"https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id={pmcid}&retmode=xml"
         try:
-            response = requests.get(eutils_url, timeout=30)
+            response = safe_http_get(eutils_url, timeout=30)
             response.raise_for_status()
             
             root = ET.fromstring(response.content)
@@ -70,34 +71,26 @@ def load_document_from_url(url: str, title: str, doc_id: str, chunk_size: int = 
                 combined_text = " ".join(fallback_parts)
                 
             if combined_text.strip():
-                # Clean and chunk
-                text = ' '.join(combined_text.split())
                 chunks = []
-                for i in range(0, len(text), chunk_size):
-                    chunk_text = text[i:i + chunk_size]
-                    if chunk_text.strip():
-                        doc = Document(
-                            page_content=chunk_text,
-                            metadata={
-                                'original_title': title,
-                                'source_url': url,
-                                'doc_id': doc_id,
-                                'chunk_id': f"{doc_id}_chunk_{len(chunks):03d}"
-                            }
-                        )
-                        chunks.append(doc)
+                for chunk_text in chunk_sentences(combined_text, chunk_size=chunk_size):
+                    doc = Document(
+                        page_content=chunk_text,
+                        metadata={
+                            'original_title': title,
+                            'source_url': url,
+                            'doc_id': doc_id,
+                            'chunk_id': f"{doc_id}_chunk_{len(chunks):03d}"
+                        }
+                    )
+                    chunks.append(doc)
                 return chunks
                 
         except Exception as e:
             print(f"  [WARN] E-utilities failed for {url}: {e}, falling back to scraper")
             
-    # Web scraping fallback (might be blocked by reCAPTCHA on some networks)
+    # Web scraping fallback (allowlist-protected)
     try:
-        headers = {
-            'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36'
-        }
-        response = requests.get(url, headers=headers, timeout=30)
-        response.raise_for_status()
+        response = safe_http_get(url, timeout=30)
         
         # Parse HTML
         soup = BeautifulSoup(response.content, 'html.parser')
@@ -110,24 +103,19 @@ def load_document_from_url(url: str, title: str, doc_id: str, chunk_size: int = 
         if not text:
             text = soup.get_text()
         
-        # Clean text
-        text = ' '.join(text.split())
-        
-        # Chunk the text
+        # Chunk the text on sentence boundaries
         chunks = []
-        for i in range(0, len(text), chunk_size):
-            chunk_text = text[i:i + chunk_size]
-            if chunk_text.strip():
-                doc = Document(
-                    page_content=chunk_text,
-                    metadata={
-                        'original_title': title,
-                        'source_url': url,
-                        'doc_id': doc_id,
-                        'chunk_id': f"{doc_id}_chunk_{len(chunks):03d}"
-                    }
-                )
-                chunks.append(doc)
+        for chunk_text in chunk_sentences(text, chunk_size=chunk_size):
+            doc = Document(
+                page_content=chunk_text,
+                metadata={
+                    'original_title': title,
+                    'source_url': url,
+                    'doc_id': doc_id,
+                    'chunk_id': f"{doc_id}_chunk_{len(chunks):03d}"
+                }
+            )
+            chunks.append(doc)
         
         return chunks
         
