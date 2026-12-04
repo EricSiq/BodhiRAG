@@ -3,7 +3,7 @@ Tests for BodhiRAG Data Contracts
 Validates Pydantic models from src/models/data_contracts.py
 """
 
-import pytest
+import unittest
 from datetime import datetime
 from src.models import (
     SourceRecord,
@@ -24,7 +24,7 @@ from src.models import (
 )
 
 
-class TestSourceRecord:
+class TestSourceRecord(unittest.TestCase):
     """Tests for SourceRecord validation."""
     
     def test_valid_source_record(self):
@@ -40,7 +40,7 @@ class TestSourceRecord:
     
     def test_empty_title_fails(self):
         """Test that empty title is rejected."""
-        with pytest.raises(ValueError):
+        with self.assertRaises(ValueError):
             SourceRecord(
                 title="",
                 canonical_url="https://example.com",
@@ -49,7 +49,7 @@ class TestSourceRecord:
     
     def test_empty_url_fails(self):
         """Test that empty URL is rejected."""
-        with pytest.raises(ValueError):
+        with self.assertRaises(ValueError):
             SourceRecord(
                 title="Test",
                 canonical_url="",
@@ -58,7 +58,7 @@ class TestSourceRecord:
     
     def test_invalid_url_format_fails(self):
         """Test that invalid URL format is rejected."""
-        with pytest.raises(ValueError):
+        with self.assertRaises(ValueError):
             SourceRecord(
                 title="Test",
                 canonical_url="not-a-url",
@@ -84,7 +84,7 @@ class TestSourceRecord:
         assert hash1 != hash3
 
 
-class TestChunk:
+class TestChunk(unittest.TestCase):
     """Tests for Chunk validation."""
     
     def test_valid_chunk(self):
@@ -99,7 +99,7 @@ class TestChunk:
     
     def test_empty_text_fails(self):
         """Test that empty text is rejected."""
-        with pytest.raises(ValueError):
+        with self.assertRaises(ValueError):
             Chunk(source_id="src123", text="")
     
     def test_content_hash_auto_computed(self):
@@ -111,7 +111,7 @@ class TestChunk:
         assert chunk.content_hash != ""
 
 
-class TestTriple:
+class TestTriple(unittest.TestCase):
     """Tests for Triple validation."""
     
     def test_valid_triple(self):
@@ -128,7 +128,7 @@ class TestTriple:
     
     def test_invalid_predicate_fails(self):
         """Test that invalid predicate is rejected."""
-        with pytest.raises(ValueError):
+        with self.assertRaises(ValueError):
             Triple(
                 subject="A",
                 predicate="invalid_predicate",
@@ -139,7 +139,7 @@ class TestTriple:
     
     def test_self_loop_fails(self):
         """Test that self-loop relationships are rejected."""
-        with pytest.raises(ValueError):
+        with self.assertRaises(ValueError):
             Triple(
                 subject="Entity",
                 predicate=Predicate.CAUSES,
@@ -149,7 +149,7 @@ class TestTriple:
             )
 
 
-class TestRoutingDecision:
+class TestRoutingDecision(unittest.TestCase):
     """Tests for RoutingDecision."""
     
     def test_valid_routing_decision(self):
@@ -163,7 +163,7 @@ class TestRoutingDecision:
         assert decision.needs_clarification is False
 
 
-class TestRunManifest:
+class TestRunManifest(unittest.TestCase):
     """Tests for RunManifest."""
     
     def test_manifest_creation(self):
@@ -196,7 +196,7 @@ class TestRunManifest:
         assert manifest.failures[0]["source_id"] == "src123"
 
 
-class TestServiceHealth:
+class TestServiceHealth(unittest.TestCase):
     """Tests for ServiceHealth."""
     
     def test_ready_state(self):
@@ -239,7 +239,7 @@ class TestServiceHealth:
         assert health.get_service_state() == ServiceState.NEEDS_SETUP
 
 
-class TestAnswer:
+class TestAnswer(unittest.TestCase):
     """Tests for Answer validation."""
     
     def test_valid_answer(self):
@@ -272,4 +272,4 @@ class TestAnswer:
 
 # Run tests
 if __name__ == "__main__":
-    pytest.main([__file__, "-v"])
+    unittest.main()
