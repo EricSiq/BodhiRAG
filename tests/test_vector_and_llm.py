@@ -93,9 +93,22 @@ class TestLLMInferenceService(unittest.TestCase):
         self.assertIn("Rad Study", out)
 
     def test_fallback_route_classification(self):
-        self.assertEqual(_fallback_route_classification("What causes bone loss?")["route"], "graph")
+        self.assertEqual(_fallback_route_classification("What causes bone loss?")["route"], "hybrid")
         self.assertEqual(_fallback_route_classification("Describe microgravity")["route"], "semantic")
         self.assertEqual(_fallback_route_classification("Astronaut diet")["route"], "hybrid")
+
+    def test_template_fallback_strips_markdown_links_and_headers(self):
+        kg = [{
+            "subject": "Microgravity",
+            "relationship": "causes",
+            "object": "Bone Loss",
+            "evidence": "# Study Title [Author](https://pubmed.ncbi.nlm.nih.gov/123) Bone resorption increases.",
+            "support_count": 3,
+        }]
+        out = _template_fallback("What causes bone loss?", kg, [])
+        self.assertIn("supported by 3 passages", out)
+        self.assertNotIn("https://pubmed.ncbi.nlm.nih.gov/123", out)
+        self.assertNotIn("# Study Title", out)
 
 
 if __name__ == "__main__":

@@ -34,6 +34,8 @@ class TestKnowledgeGraphFallback(unittest.TestCase):
         self.assertIn("subject", first)
         self.assertIn("relationship", first)
         self.assertIn("object", first)
+        keys = [(r["subject"], r["relationship"], r["object"]) for r in results]
+        self.assertEqual(len(keys), len(set(keys)))
 
     def test_get_entity_network_fallback(self):
         net = self.kg.get_entity_network("bone loss")
