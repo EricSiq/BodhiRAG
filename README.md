@@ -33,10 +33,12 @@ tags:
 
 ## ✨ Key Features
 
+- **Multi-Source Academic Corpus**: 150 deduplicated space biology publications (391 sentence-aligned chunks) from **NCBI PMC (NASA OSDR)**, **Europe PMC (2024-2026)**, **NASA NTRS**, and **arXiv**
+- **Security & Provenance**: Strict HTTPS + domain-allowlist SSRF protection, quality gates, and `RunManifest` build tracking
 - **Knowledge Graph**: Neo4j AuraDB with zero-config in-memory NetworkX fallback
-- **Vector Store**: ChromaDB with IBM Granite 30M dense semantic embeddings (384-d)
+- **Vector Store**: ChromaDB with IBM Granite 30M dense semantic embeddings (384-d, cosine HNSW)
 - **Answer Synthesis**: Qwen-3.5-9B-Instruct via Hugging Face Inference API
-- **Evidence Provenance**: Dynamic route attribution, citation anchors [S1], and PubMed Central linkouts
+- **Evidence Provenance**: Dynamic route attribution, citation anchors [S1], source/year badges, and direct linkouts
 
 ---
 
