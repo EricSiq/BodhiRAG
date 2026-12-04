@@ -59,6 +59,15 @@ class TestVectorStoreConnector(unittest.TestCase):
             self.assertEqual(len(results), 1)
             self.assertIn("Osteoblast", results[0]["metadata"]["source_title"])
 
+            pubs = vs.list_indexed_publications()
+            self.assertEqual(len(pubs), 1)
+            self.assertEqual(pubs[0]["pmc_id"], "111222")
+            self.assertEqual(pubs[0]["chunks"], 1)
+
+            filtered = vs.list_indexed_publications(query_filter="osteoblast")
+            self.assertEqual(len(filtered), 1)
+            self.assertEqual(len(vs.list_indexed_publications(query_filter="nonexistent")), 0)
+
 
 class TestLLMInferenceService(unittest.TestCase):
     """Tests for Qwen 3.5 prompt construction and fallbacks."""

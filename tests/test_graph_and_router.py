@@ -118,13 +118,21 @@ class TestEvidenceFormatter(unittest.TestCase):
             graph_available=False,
             generation_available=True,
             vector_count=170,
-            graph_count=0,
+            graph_count=171,
             model_name="Qwen-3.5-9B-Instruct",
             operating_mode="demo",
         )
         self.assertIn("Qwen 3.5", html_out)
         self.assertIn("170 literature chunks", html_out)
-        self.assertIn("In-Memory KG", html_out)
+        self.assertIn("171 KG relationships (In-Memory)", html_out)
+
+    def test_health_manager_reports_in_memory_kg_count(self):
+        from src.services.health_manager import ServiceHealthManager
+        hm = ServiceHealthManager()
+        kg = KnowledgeGraphConnector(password="")
+        available = hm.check_graph(kg)
+        self.assertFalse(available)
+        self.assertGreater(hm.get_health().graph_entity_count, 0)
 
 
 if __name__ == "__main__":
