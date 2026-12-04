@@ -273,5 +273,44 @@ class VectorStoreConnector:
                 "average_content_length": avg_len,
             }
         except Exception as e:
-            logger.error(f"❌ get_collection_stats failed: {e}")
+            logger.error(f"get_collection_stats failed: {e}")
             return {"error": str(e), "total_documents": 0}
+
+    def list_indexed_publications(self, query_filter: str = "") -> List[Dict[str, Any]]:
+        """Return unique indexed publications aggregated from ChromaDB metadata."""
+        if self.collection is None:
+            self.initialize_store()
+
+        try:
+            if not self.collection or self.collection.count() == 0:
+                return []
+
+            raw = self.collection.get(include=["metadatas"])
+            metadatas = raw.get("metadatas") or []
+            pubs: Dict[str, Dict[str, Any]] = {}
+            q = query_filter.strip().lower()
+
+            for meta in metadatas:
+                if not meta:
+                    continue
+                doc_id = meta.get("doc_id", "") or meta.get("source_title", "unknown")
+                title = meta.get("source_title", "NASA Publication") or "NASA Publication"
+                url = meta.get("source_url", "")
+                pmc_id = doc_id.replace("PMC_", "") if doc_id else ""
+
+                if q and q not in title.lower() and q not in pmc_id.lower():
+                    continue
+
+                if doc_id not in pubs:
+                    pubs[doc_id] = {
+                        "title": title,
+                        "pmc_id": pmc_id,
+                        "url": url,
+                        "chunks": 0,
+                    }
+                pubs[doc_id]["chunks"] += 1
+
+            return sorted(pubs.values(), key=lambda x: x["title"].lower())
+        except Exception as e:
+            logger.error(f"list_indexed_publications failed: {e}")
+            return []
