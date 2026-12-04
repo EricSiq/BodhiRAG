@@ -240,27 +240,32 @@ class KnowledgeGraphConnector:
             except Exception as e:
                 self.logger.warning(f"Neo4j query error: {e}, falling back to in-memory graph")
 
-        # In-memory graph fallback
-        results = []
+        # In-memory graph fallback (deduplicated per unique triple)
+        deduped: Dict[tuple, Dict[str, Any]] = {}
         name_lower = entity_name.lower().strip()
         for t in self._in_memory_triples:
             s = t.get("subject", "")
             o = t.get("object", "")
             rel = t.get("relationship", "RELATES_TO")
-            ev = t.get("evidence_span", "")
+            ev = " ".join(t.get("evidence_span", "").split())
+            src = t.get("source_title") or "NASA Space Biology Corpus"
 
-            # Match subject or object case-insensitively or substring
             if name_lower in s.lower() or name_lower in o.lower():
                 if relationship_type is None or relationship_type.lower() == rel.lower():
-                    results.append({
-                        "subject": s,
-                        "relationship": rel,
-                        "object": o,
-                        "evidence": ev,
-                        "source": "NASA Space Biology Corpus",
-                    })
+                    key = (s.lower(), rel.lower(), o.lower())
+                    if key not in deduped:
+                        deduped[key] = {
+                            "subject": s,
+                            "relationship": rel,
+                            "object": o,
+                            "evidence": ev,
+                            "source": src,
+                            "support_count": 1,
+                        }
+                    else:
+                        deduped[key]["support_count"] += 1
 
-        return results[:15]
+        return list(deduped.values())[:15]
 
     def get_entity_network(self, entity_name: str, depth: int = 2) -> Dict:
         """Get the network around an entity up to specified depth with in-memory fallback."""
@@ -345,4 +350,4 @@ class KnowledgeGraphConnector:
             "entity_types": [],
             "relationship_types": [],
             "most_connected_entities": [],
-        }
+        }

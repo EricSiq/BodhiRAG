@@ -144,14 +144,22 @@ class HybridRAGAgent:
     # ------------------------------------------------------------------
 
     def execute_kg_retrieval(self, query: str) -> List[Dict]:
-        """Retrieve knowledge graph relationships relevant to the query."""
+        """Retrieve deduplicated knowledge graph relationships relevant to the query."""
         try:
             entities = self._extract_entities_from_query(query)
             kg_results: List[Dict] = []
+            seen_triples = set()
             for entity in entities:
-                relationships = self.kg_connector.query_relationships(entity)
-                kg_results.extend(relationships)
-            logger.info(f"KG retrieval: {len(kg_results)} relationships for {entities}")
+                for rel in self.kg_connector.query_relationships(entity):
+                    key = (
+                        rel.get("subject", "").lower(),
+                        rel.get("relationship", "").lower(),
+                        rel.get("object", "").lower(),
+                    )
+                    if key not in seen_triples:
+                        seen_triples.add(key)
+                        kg_results.append(rel)
+            logger.info(f"KG retrieval: {len(kg_results)} unique relationships for {entities}")
             return kg_results
         except Exception as e:
             logger.error(f"KG retrieval failed: {e}")
