@@ -74,7 +74,10 @@ class Settings(BaseSettings):
     allowed_upload_extensions: str = ".csv,.json,.txt"
     
     # URL allowlist for fetching
-    allowed_url_patterns: str = "pubmed.ncbi.nlm.nih.gov,ncbi.nlm.nih.gov,nasa.gov,arxiv.org"
+    allowed_url_patterns: str = (
+        "pubmed.ncbi.nlm.nih.gov,ncbi.nlm.nih.gov,eutils.ncbi.nlm.nih.gov,"
+        "ebi.ac.uk,nasa.gov,arxiv.org"
+    )
     
     # Ingestion mode
     ingestion_enabled: bool = False  # Only enabled in maintainer mode
