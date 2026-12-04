@@ -453,52 +453,47 @@ def run_pipeline_with_preflight(max_docs: int, csv_file):
 
 
 # ---------------------------------------------------------------------------
-# Statistics function (Explore tab)
+# Corpus Explorer & Pipeline Architecture helpers
 # ---------------------------------------------------------------------------
 
-def get_explore_stats():
-    """Return formatted statistics for the Explore tab."""
+PIPELINE_ARCHITECTURE_MD = """
+### 4-Stage Hybrid RAG Pipeline
+
+1. **PMC XML Ingestion**: Fetches NASA space biology publications via NCBI E-utilities XML API and splits text into overlapping chunks.
+2. **Dual Indexing**: Computes 384-d dense embeddings with `ibm-granite/granite-embedding-30m-english` into ChromaDB while extracting `(subject, relationship, object)` triples into Neo4j / NetworkX.
+3. **Dynamic Hybrid Routing**: Classifies query intent (`Auto`, `Literature`, `Relationships`, `Both`) and retrieves ranked passages alongside graph sub-networks.
+4. **Grounded Synthesis**: Synthesizes cited `[S1]` answers via `Qwen/Qwen3.5-9B-Instruct` with telemetry and direct PubMed Central linkouts.
+"""
+
+
+def get_corpus_rows(filter_text: str = "") -> List[List[Any]]:
+    """Return rows [Title, PMC ID, URL, Chunks] for the Corpus Explorer table."""
+    pubs = vs_connector.list_indexed_publications(query_filter=filter_text or "")
+    return [
+        [p["title"], p["pmc_id"], p["url"], p["chunks"]]
+        for p in pubs
+    ]
+
+
+def get_corpus_summary_md() -> str:
+    """Return live corpus and knowledge graph summary markdown."""
     health = update_service_health()
-    
-    text = f"*Last updated: {datetime.now().strftime('%H:%M:%S')}*\n\n"
-    
-    # Corpus coverage
-    text += "### Corpus Coverage\n\n"
-    
-    if health.vector_available and health.vector_document_count > 0:
-        text += f"| Metric | Value |\n|--------|-------|\n"
-        text += f"| Literature chunks | {health.vector_document_count:,} |\n"
-        
-        if health.graph_available and health.graph_entity_count > 0:
-            text += f"| Graph entities | {health.graph_entity_count:,} |\n"
-        
-        # Corpus build info
-        if settings.corpus_build_id:
-            text += f"\n**Corpus Build:** `{settings.corpus_build_id}`\n"
-        else:
-            text += f"\n**Corpus Build:** Pre-seeded demo corpus\n"
-    else:
-        text += "**No corpus installed.** Run the data pipeline or use the pre-seeded demo.\n"
-    
-    # Model status
-    text += "\n---\n### Model Status\n\n"
-    if health.generation_available:
-        text += f"**{health.generation_model}** active\n"
-    else:
-        text += "**Template mode**: Set HF_TOKEN for model-based answers\n"
-    
-    # Operating mode
-    text += f"\n---\n### Operating Mode\n\n"
-    text += f"**{settings.get_mode_description()}**\n"
-    
-    # Example queries
-    text += "\n---\n### Suggested Queries\n\n"
-    text += "Try these example questions:\n"
-    text += "- What causes bone loss in microgravity?\n"
-    text += "- How does space radiation affect DNA?\n"
-    text += "- What countermeasures exist for muscle atrophy?\n"
-    
-    return text
+    kg_stats = kg_connector.export_graph_stats()
+    pubs = vs_connector.list_indexed_publications()
+
+    lines = [
+        f"**Indexed Publications:** {len(pubs):,} papers | "
+        f"**Vector Chunks:** {health.vector_document_count:,} | "
+        f"**KG Entities:** {kg_stats.get('total_entities', 0):,} | "
+        f"**KG Relationships:** {len(getattr(kg_connector, '_in_memory_triples', [])):,}"
+    ]
+
+    top_entities = kg_stats.get("most_connected_entities", [])[:6]
+    if top_entities:
+        entity_str = ", ".join(f"`{e['entity']}` ({e['degree']})" for e in top_entities)
+        lines.append(f"\n**Top Connected Entities:** {entity_str}")
+
+    return "\n".join(lines)
 
 
 # ---------------------------------------------------------------------------
@@ -778,49 +773,7 @@ EXAMPLE_QUERIES = [
 
 
 # ---------------------------------------------------------------------------
-# About content
-# ---------------------------------------------------------------------------
-
-ABOUT_CONTENT = """
-## About BodhiRAG
-
-BodhiRAG is an open research assistant for NASA space-biology and biomedical literature. It helps researchers move from natural-language questions to verifiable answers traceable to specific passages and graph relationships.
-
-### How It Works
-
-1. **Ask a question**: Enter your research question in natural language
-2. **Choose a mode**: Select Auto, Literature, Relationships, or Both
-3. **Review evidence**: See which sources contributed to the answer with direct PMC linkouts
-4. **Explore relationships**: Visualize connections in the knowledge graph (via Neo4j or in-memory NetworkX engine)
-
-### Retrieval Modes
-
-| Mode | Description |
-|:---|:---|
-| **Auto** | Router dynamically selects the best evidence path based on your question |
-| **Literature** | Search publication passages using IBM Granite 30M dense semantic embeddings |
-| **Relationships** | Explore entities and causal mechanisms via the knowledge graph |
-| **Both** | Combine literature and graph relationships for comprehensive synthesis |
-
-### Technology
-
-- **Knowledge Graph**: Neo4j AuraDB with seamless in-memory NetworkX fallback for relationship traversals
-- **Vector Store**: ChromaDB with IBM Granite 384-dimensional embeddings (pre-seeded with NASA PMC corpus)
-- **Answer Synthesis**: Qwen-3.5-9B-Instruct via Hugging Face Inference API with citations
-- **Data**: Curated NASA PubMed Central space biology publications
-
-### Operating Modes
-
-This instance is running in **{mode}** mode.
-
-### Credits
-
-Built for **NASA Space Apps Challenge 2025**: *Build a Space Biology Knowledge Engine*
-"""
-
-
-# ---------------------------------------------------------------------------
-# Gradio UI (with mode selector)
+# Gradio UI: Single-Page Research Workbench
 # ---------------------------------------------------------------------------
 
 with gr.Blocks(
