@@ -183,7 +183,7 @@ def seed_vector_store():
 
     collection = client.create_collection(
         name=COLLECTION_NAME,
-        metadata={"description": "NASA Space Biology Publications — Pre-seeded"},
+        metadata={"description": "NASA Space Biology Publications (Pre-seeded)"},
     )
     print(f"[PASS] Created collection: {COLLECTION_NAME}")
 
@@ -213,7 +213,7 @@ def seed_vector_store():
 
         text = fetch_abstract_from_pmc(url)
         if not text:
-            print("   [WARN] No text found — skipping")
+            print("   [WARN] No text found, skipping")
             time.sleep(SLEEP_BETWEEN)
             continue
 
@@ -272,7 +272,7 @@ def seed_vector_store():
             "seeded_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
             "total_chunks": final_count,
             "papers_processed": len(publications),
-            "embedding_model": "ibm/granite-embedding-30m-english",
+            "embedding_model": "ibm-granite/granite-embedding-30m-english",
             "collection_name": COLLECTION_NAME,
         }
         with open(manifest_path, "w") as f:

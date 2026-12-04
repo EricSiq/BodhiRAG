@@ -25,7 +25,7 @@ class HybridRAGService:
     async def process_query(self, query: str, use_kg: bool = True, use_vector: bool = True):
         """Process a query asynchronously."""
         if not self.agent:
-            raise RuntimeError("Agent not initialized — call set_agent() first")
+            raise RuntimeError("Agent not initialized: call set_agent() first")
         result = await asyncio.to_thread(
             self.agent.route_query,
             query,

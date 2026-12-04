@@ -191,12 +191,12 @@ The UI displays real-time status with user-facing language:
 
 ---
 
-## 📜 License
+## License
 
-MIT License — see LICENSE file for details.
+MIT License. See LICENSE file for details.
 
 ---
 
-## 🙏 Credits
+## Credits
 
-Built for **NASA Space Apps Challenge 2025** — *Build a Space Biology Knowledge Engine*
+Built for **NASA Space Apps Challenge 2025**: *Build a Space Biology Knowledge Engine*

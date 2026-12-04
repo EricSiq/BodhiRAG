@@ -89,7 +89,7 @@ def load_document_from_url(url: str, title: str, doc_id: str, chunk_size: int = 
                 return chunks
                 
         except Exception as e:
-            print(f"  [WARN] E-utilities failed for {url}: {e} — falling back to scraper")
+            print(f"  [WARN] E-utilities failed for {url}: {e}, falling back to scraper")
             
     # Web scraping fallback (might be blocked by reCAPTCHA on some networks)
     try:

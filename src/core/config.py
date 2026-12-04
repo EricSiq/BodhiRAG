@@ -24,14 +24,14 @@ class Settings(BaseSettings):
     # Operating mode - determines feature availability
     operating_mode: OperatingMode = OperatingMode.DEMO
     
-    # Database — leave password empty so misconfigured deployments fail
+    # Database: leave password empty so misconfigured deployments fail
     # loudly on connect() rather than silently with a wrong default.
     neo4j_uri: str = "bolt://localhost:7687"
     neo4j_username: str = "neo4j"
     neo4j_password: str = ""
     neo4j_read_only: bool = True  # Use least-privilege by default
     
-    # Vector DB — /tmp is always writable on HF Spaces and in Docker
+    # Vector DB: /tmp is always writable on HF Spaces and in Docker
     chroma_path: str = "/tmp/chroma_db"
     
     # API
@@ -101,10 +101,10 @@ class Settings(BaseSettings):
     def get_mode_description(self) -> str:
         """Get user-facing description of current mode."""
         descriptions = {
-            OperatingMode.DEMO: "Demo Mode — Pre-built corpus, no credentials required",
-            OperatingMode.LOCAL_OPENSOURCE: "Local Open-Source — Full local stack with Qwen",
-            OperatingMode.HOSTED_FREETIER: "Hosted Free-Tier — Using free hosted services",
-            OperatingMode.MAINTAINER_INGEST: "Maintainer Mode — Corpus build enabled"
+            OperatingMode.DEMO: "Demo Mode: Pre-built corpus, no credentials required",
+            OperatingMode.LOCAL_OPENSOURCE: "Local Open-Source: Full local stack with Qwen",
+            OperatingMode.HOSTED_FREETIER: "Hosted Free-Tier: Using free hosted services",
+            OperatingMode.MAINTAINER_INGEST: "Maintainer Mode: Corpus build enabled"
         }
         return descriptions.get(self.operating_mode, "Unknown mode")
     

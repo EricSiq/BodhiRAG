@@ -478,18 +478,18 @@ def get_explore_stats():
         else:
             text += f"\n**Corpus Build:** Pre-seeded demo corpus\n"
     else:
-        text += "⚠️ **No corpus installed.** Run the data pipeline or use the pre-seeded demo.\n"
+        text += "**No corpus installed.** Run the data pipeline or use the pre-seeded demo.\n"
     
     # Model status
     text += "\n---\n### Model Status\n\n"
     if health.generation_available:
-        text += f"🤖 **{health.generation_model}** active\n"
+        text += f"**{health.generation_model}** active\n"
     else:
-        text += "📝 **Template mode** — Set HF_TOKEN for model-based answers\n"
+        text += "**Template mode**: Set HF_TOKEN for model-based answers\n"
     
     # Operating mode
     text += f"\n---\n### Operating Mode\n\n"
-    text += f"⚙️ **{settings.get_mode_description()}**\n"
+    text += f"**{settings.get_mode_description()}**\n"
     
     # Example queries
     text += "\n---\n### Suggested Queries\n\n"
@@ -1053,8 +1053,8 @@ with gr.Blocks(
                         ### CSV Format
                         
                         Required columns:
-                        - **Title** — publication title
-                        - **Link** — PMC URL
+                        - **Title**: publication title
+                        - **Link**: PMC URL
                         
                         ### Estimates
                         - 15-60 seconds per document
