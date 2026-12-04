@@ -9,25 +9,25 @@ from typing import List, Dict, Any
 
 logger = logging.getLogger(__name__)
 
-# Color palette for entity types
+# Cohesive scientific palette for entity types (high contrast on light surface)
 ENTITY_COLORS = {
-    "Environment":         "#60a5fa",   # Sky blue
-    "Organism":            "#34d399",   # Emerald green  
-    "Biological_Process":  "#a78bfa",   # Violet
-    "Biomolecule":         "#f59e0b",   # Amber
-    "Technology":          "#fb923c",   # Orange
-    "Location":            "#f472b6",   # Pink
-    "Unknown":             "#94a3b8",   # Slate gray
+    "Environment":         "#0b3d91",   # NASA Cobalt
+    "Organism":            "#166534",   # Forest green
+    "Biological_Process":  "#334155",   # Slate ink
+    "Biomolecule":         "#92400e",   # Ochre
+    "Technology":          "#1d4ed8",   # Royal blue
+    "Location":            "#7c2d12",   # Terracotta
+    "Unknown":             "#6b7280",   # Muted gray
 }
 
 RELATIONSHIP_COLORS = {
-    "causes":      "#ef4444",   # Red
-    "inhibits":    "#22c55e",   # Green
-    "affects":     "#f59e0b",   # Amber
-    "mitigated_by":"#3b82f6",   # Blue
-    "measured_in": "#8b5cf6",   # Purple
-    "studied_in":  "#06b6d4",   # Cyan
-    "shows_effect":"#ec4899",   # Pink
+    "causes":      "#b91c1c",   # Crimson
+    "inhibits":    "#15803d",   # Green
+    "affects":     "#b45309",   # Amber
+    "mitigated_by":"#0b3d91",   # Cobalt
+    "measured_in": "#475569",   # Slate
+    "studied_in":  "#0f766e",   # Teal
+    "shows_effect":"#6b7280",   # Neutral
 }
 
 
@@ -161,12 +161,12 @@ def build_kg_graph(kg_results: List[Dict], title: str = "Knowledge Graph") -> An
         marker=dict(
             size=node_sizes,
             color=node_colors,
-            line=dict(width=2, color="#1e293b"),
-            opacity=0.9,
+            line=dict(width=1.5, color="#ffffff"),
+            opacity=0.95,
         ),
         text=node_labels,
         textposition="top center",
-        textfont=dict(size=10, color="#e2e8f0"),
+        textfont=dict(size=10, color="#16181d", family="IBM Plex Sans, sans-serif"),
         hovertext=node_hover,
         hoverinfo="text",
         name="Entities",
@@ -178,11 +178,11 @@ def build_kg_graph(kg_results: List[Dict], title: str = "Knowledge Graph") -> An
         layout=go.Layout(
             title=dict(
                 text=title,
-                font=dict(size=14, color="#e2e8f0"),
+                font=dict(size=13, color="#16181d", family="IBM Plex Serif, Georgia, serif"),
                 x=0.5,
             ),
-            paper_bgcolor="#0f172a",
-            plot_bgcolor="#0f172a",
+            paper_bgcolor="#ffffff",
+            plot_bgcolor="#ffffff",
             xaxis=dict(showgrid=False, zeroline=False, showticklabels=False),
             yaxis=dict(showgrid=False, zeroline=False, showticklabels=False),
             margin=dict(l=20, r=20, t=40, b=20),
@@ -205,23 +205,23 @@ def _empty_graph(title: str) -> Any:
         layout=go.Layout(
             title=dict(
                 text=f"{title}: No relationships to display",
-                font=dict(size=13, color="#64748b"),
+                font=dict(size=13, color="#6b7280", family="IBM Plex Serif, Georgia, serif"),
                 x=0.5,
             ),
-            paper_bgcolor="#0f172a",
-            plot_bgcolor="#0f172a",
+            paper_bgcolor="#ffffff",
+            plot_bgcolor="#ffffff",
             xaxis=dict(showgrid=False, zeroline=False, showticklabels=False),
             yaxis=dict(showgrid=False, zeroline=False, showticklabels=False),
             margin=dict(l=20, r=20, t=40, b=20),
             annotations=[
                 dict(
-                    text="Run the knowledge graph query to see relationships here",
+                    text="Run a knowledge graph query to visualize relationships",
                     xref="paper",
                     yref="paper",
                     x=0.5,
                     y=0.5,
                     showarrow=False,
-                    font=dict(size=13, color="#475569"),
+                    font=dict(size=13, color="#6b7280", family="IBM Plex Sans, sans-serif"),
                 )
             ],
             height=400,
