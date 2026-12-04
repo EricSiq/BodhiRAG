@@ -467,10 +467,10 @@ PIPELINE_ARCHITECTURE_MD = """
 
 
 def get_corpus_rows(filter_text: str = "") -> List[List[Any]]:
-    """Return rows [Title, PMC ID, URL, Chunks] for the Corpus Explorer table."""
+    """Return rows [Title, Source, Year, ID, URL, Chunks] for the Corpus Explorer table."""
     pubs = vs_connector.list_indexed_publications(query_filter=filter_text or "")
     return [
-        [p["title"], p["pmc_id"], p["url"], p["chunks"]]
+        [p["title"], p.get("source_db", "NCBI PMC"), p.get("pub_year", ""), p["pmc_id"], p["url"], p["chunks"]]
         for p in pubs
     ]
 
@@ -481,8 +481,14 @@ def get_corpus_summary_md() -> str:
     kg_stats = kg_connector.export_graph_stats()
     pubs = vs_connector.list_indexed_publications()
 
+    source_counts: Dict[str, int] = {}
+    for p in pubs:
+        sdb = p.get("source_db", "NCBI PMC")
+        source_counts[sdb] = source_counts.get(sdb, 0) + 1
+    breakdown = ", ".join(f"{k}: {v}" for k, v in sorted(source_counts.items()))
+
     lines = [
-        f"**Indexed Publications:** {len(pubs):,} papers | "
+        f"**Indexed Publications:** {len(pubs):,} papers ({breakdown}) | "
         f"**Vector Chunks:** {health.vector_document_count:,} | "
         f"**KG Entities:** {kg_stats.get('total_entities', 0):,} | "
         f"**KG Relationships:** {len(getattr(kg_connector, '_in_memory_triples', [])):,}"
@@ -941,11 +947,11 @@ with gr.Blocks(
             corpus_refresh_btn = gr.Button("Refresh Corpus", variant="secondary", scale=1)
 
         corpus_df = gr.Dataframe(
-            headers=["Title", "PMC ID", "URL", "Chunks"],
-            datatype=["str", "str", "str", "number"],
+            headers=["Title", "Source", "Year", "ID", "URL", "Chunks"],
+            datatype=["str", "str", "str", "str", "str", "number"],
             interactive=False,
             wrap=True,
-            label="Indexed NASA Space Biology Publications",
+            label="Indexed Space Biology Publications",
         )
 
         corpus_filter.change(
