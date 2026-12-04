@@ -57,26 +57,32 @@ class KnowledgeGraphConnector:
                 self.logger.warning(f"Could not load in-memory fallback graph: {e}")
     
     def connect(self):
-        #Establish connection to Neo4j database
+        """Establish connection to Neo4j database if credentials are configured."""
+        if not self.password:
+            self.logger.info("Neo4j unavailable: password not configured; using in-memory fallback")
+            self.driver = None
+            return False
+
         try:
             self.driver = GraphDatabase.driver(
-                self.uri, 
-                auth=basic_auth(self.username, self.password)
+                self.uri,
+                auth=basic_auth(self.username, self.password),
             )
-            # Test connection
             with self.driver.session() as session:
                 session.run("RETURN 1")
-            self.logger.info("✅ Successfully connected to Neo4j")
+            self.logger.info("Successfully connected to Neo4j")
             return True
         except Exception as e:
-            self.logger.error(f"❌ Failed to connect to Neo4j: {e}")
+            self.logger.warning(f"Neo4j unavailable ({e}); using in-memory fallback")
+            self.driver = None
             return False
-    
+
     def close(self):
-        # Close database connection
+        """Close database connection."""
         if self.driver:
             self.driver.close()
-            self.logger.info("🔌 Neo4j connection closed")
+            self.driver = None
+            self.logger.info("Neo4j connection closed")
     
     def initialize_schema(self):
         """Create constraints and indexes for optimal performance"""
@@ -104,8 +110,15 @@ class KnowledgeGraphConnector:
         Populate knowledge graph with entities and relationships
         Uses MERGE to avoid duplicates
         """
-        if not self.driver:
-            self.connect()
+        if not self.driver and not self.connect():
+            self.logger.warning("Neo4j unavailable: skipping remote graph population")
+            return {
+                "entities_created": 0,
+                "relationships_created": 0,
+                "triples_processed": len(triples),
+                "successful_triples": 0,
+                "failed_triples": len(triples),
+            }
 
         # Counters
         successful_triples = 0
@@ -332,4 +345,4 @@ class KnowledgeGraphConnector:
             "entity_types": [],
             "relationship_types": [],
             "most_connected_entities": [],
-        }
+        }
