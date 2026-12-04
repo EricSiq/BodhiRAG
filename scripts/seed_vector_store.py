@@ -171,12 +171,13 @@ def seed_vector_store():
     run_manifest = mgr.create_staging_manifest(
         input_sources=len(raw_papers),
         parser_name="multi_source_academic_seeder",
+        embedding_model="ibm-granite/granite-embedding-30m-english",
     )
     run_manifest.sources_processed = len(unique_papers)
     run_manifest.sources_failed = rejected
     run_manifest.chunks_created = final_count
     run_manifest.triples_extracted = len(all_triples)
-    mgr.publish_manifest()
+    mgr.publish()
     print(f"[PASS] Published provenance manifest: {run_manifest.build_id}")
 
 
