@@ -118,11 +118,15 @@ TRIPLE_RULES = [
     ("radiation", "dna", "causes"),
     ("radiation", "oxidative stress", "causes"),
     ("microgravity", "oxidative stress", "causes"),
-    ("exercise", "bone loss", "mitigated_by"),
-    ("exercise", "muscle atrophy", "mitigated_by"),
+    ("bone loss", "exercise", "mitigated_by"),
+    ("muscle atrophy", "exercise", "mitigated_by"),
     ("microgravity", "immune", "affects"),
     ("microgravity", "cardiovascular", "affects"),
+    ("microgravity", "fluid shift", "causes"),
+    ("microgravity", "stem cell", "affects"),
+    ("microgravity", "gene expression", "affects"),
     ("radiation", "gene expression", "affects"),
+    ("oxidative stress", "dna damage", "causes"),
 ]
 
 
