@@ -150,10 +150,13 @@ class ServiceHealthManager:
             return False
         
         try:
+            in_mem_count = len(getattr(graph_connector, "_in_memory_triples", []) or [])
+
             # Check if password is configured
             if hasattr(graph_connector, 'password') and not graph_connector.password:
-                logger.info("Graph unavailable: password not configured")
+                logger.info("Remote Neo4j unconfigured; using in-memory graph fallback")
                 self._health.graph_available = False
+                self._health.graph_entity_count = in_mem_count
                 return False
             
             # Try to connect
@@ -177,6 +180,7 @@ class ServiceHealthManager:
                 return True
             else:
                 self._health.graph_available = False
+                self._health.graph_entity_count = in_mem_count
                 breaker.record_failure(Exception("Connection failed"))
                 return False
                 
