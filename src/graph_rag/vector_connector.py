@@ -299,15 +299,19 @@ class VectorStoreConnector:
                 doc_id = meta.get("doc_id", "") or meta.get("source_title", "unknown")
                 title = meta.get("source_title", "NASA Publication") or "NASA Publication"
                 url = meta.get("source_url", "")
+                source_db = meta.get("source_db", "") or "NCBI PMC"
+                pub_year = str(meta.get("pub_year", "") or "")
                 pmc_id = doc_id.replace("PMC_", "") if doc_id else ""
 
-                if q and q not in title.lower() and q not in pmc_id.lower():
+                if q and q not in title.lower() and q not in pmc_id.lower() and q not in source_db.lower() and q not in pub_year:
                     continue
 
                 if doc_id not in pubs:
                     pubs[doc_id] = {
                         "title": title,
                         "pmc_id": pmc_id,
+                        "source_db": source_db,
+                        "pub_year": pub_year,
                         "url": url,
                         "chunks": 0,
                     }
