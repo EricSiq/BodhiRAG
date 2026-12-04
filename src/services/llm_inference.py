@@ -290,7 +290,12 @@ def _fallback_route_classification(query: str) -> Dict[str, Any]:
     ]
     
     if any(p in q for p in graph_patterns):
-        return {"route": "graph", "reason": "Query asks about relationships or mechanisms", "entities": [], "needs_clarification": False}
+        return {
+            "route": "hybrid",
+            "reason": "Query asks about causal relationships; combining graph and literature",
+            "entities": [],
+            "needs_clarification": False,
+        }
     elif any(p in q for p in semantic_patterns):
         return {"route": "semantic", "reason": "Query asks for description or overview", "entities": [], "needs_clarification": False}
     else:
@@ -470,36 +475,48 @@ def extract_triples_from_text(text: str) -> dict:
 # Template fallback (no HF_TOKEN or Qwen)
 # ---------------------------------------------------------------------------
 
-def _template_fallback(query: str, kg_results: list, vs_results: list) -> str:
-    """High-quality template synthesis when LLM is unavailable."""
-    
-    lines = []
-    lines.append(f"**Query:** {query}\n")
-    lines.append("*Note: Set HF_TOKEN or enable Qwen for model-based answer generation.*\n")
+def _clean_excerpt(text: str, max_len: int = 260) -> str:
+    """Strip markdown headers/links and truncate cleanly at a word boundary."""
+    import re
+    cleaned = re.sub(r'\[([^\]]+)\]\([^\)]+\)', r'\1', text or "")
+    cleaned = re.sub(r'#+\s*', '', cleaned)
+    cleaned = " ".join(cleaned.split())
+    if len(cleaned) <= max_len:
+        return cleaned
+    return cleaned[:max_len].rsplit(" ", 1)[0] + "..."
 
-    if kg_results:
-        lines.append("\n**Established Relationships from Knowledge Graph:**")
-        for rel in kg_results[:5]:
-            s, p, o = rel.get("subject", "?"), rel.get("relationship", "→"), rel.get("object", "?")
-            lines.append(f"• {s} **{p}** {o}")
-            if rel.get("evidence"):
-                lines.append(f"  *\"{rel['evidence'][:120]}...\"*")
-    
+
+def _template_fallback(query: str, kg_results: list, vs_results: list) -> str:
+    """Clean, evidence-grounded synthesis when no LLM token is configured."""
+    lines = []
+
     if vs_results:
-        lines.append("\n**Relevant Research Findings:**")
+        lines.append("**Key Findings from NASA Literature:**")
         for i, doc in enumerate(vs_results[:3], 1):
             title = doc.get("metadata", {}).get("source_title", "NASA Publication")
-            content = doc.get("content", "")[:250]
-            lines.append(f"\n**[{i}] {title}**")
-            lines.append(f"{content}...")
-    
+            excerpt = _clean_excerpt(doc.get("content", ""), max_len=260)
+            lines.append(f"\n**[S{i}] {title}**\n{excerpt}")
+
+    if kg_results:
+        lines.append("\n**Knowledge Graph Relationships:**")
+        for rel in kg_results[:6]:
+            s = rel.get("subject", "?")
+            p = rel.get("relationship", "relates_to")
+            o = rel.get("object", "?")
+            count = rel.get("support_count", 1)
+            suffix = f" *(supported by {count} passages)*" if count > 1 else ""
+            lines.append(f"- **{s}** `{p}` **{o}**{suffix}")
+            ev = _clean_excerpt(rel.get("evidence", ""), max_len=140)
+            if ev:
+                lines.append(f"  > {ev}")
+
     if not kg_results and not vs_results:
         lines.append(
-            "\nNo specific information found in the knowledge base. "
-            "Try running the data pipeline to populate the database, "
-            "or rephrase your query."
+            "No matching evidence found in the knowledge base. "
+            "Try rephrasing your query or switching retrieval mode."
         )
-    
+
+    lines.append("\n*Evidence-only mode active. Configure `HF_TOKEN` in Space Settings for Qwen 3.5 synthesis.*")
     return "\n".join(lines)
 
 
