@@ -145,6 +145,8 @@ class VectorStoreConnector:
                     "source_url":     doc.metadata.get("source_url", ""),
                     "doc_id":         doc.metadata.get("doc_id", ""),
                     "chunk_id":       doc.metadata.get("chunk_id", f"chunk_{i}"),
+                    "source_db":      doc.metadata.get("source_db", ""),
+                    "pub_year":       str(doc.metadata.get("pub_year", "") or ""),
                     "content_length": len(doc.page_content),
                 })
                 ids.append(f"doc_{i}_{doc.metadata.get('doc_id', 'unknown')}")
