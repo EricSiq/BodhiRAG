@@ -48,16 +48,24 @@ class EvidenceCard:
             score_pct = int(score * 100) if score <= 1.0 else min(int(score), 100)
             doc_id = self.metadata.get("doc_id", "")
             
-            # Form clean PMC link
+            # Form clean source link badge
+            source_db = self.metadata.get("source_db", "")
+            pub_year = self.metadata.get("pub_year", "")
+            origin_tag = ""
+            if source_db or pub_year:
+                parts = [p for p in (source_db, str(pub_year)) if p]
+                origin_tag = f" `[{' | '.join(parts)}]`"
+
             pmc_badge = ""
             if doc_id and "PMC" in doc_id:
                 clean_pmcid = doc_id.replace("PMC_", "").replace("PMC", "")
                 link_url = url or f"https://www.ncbi.nlm.nih.gov/pmc/articles/PMC{clean_pmcid}/"
                 pmc_badge = f" [[PMC{clean_pmcid}]]({link_url})"
             elif url:
-                pmc_badge = f" [[Link]]({url})"
+                label = doc_id if doc_id else "Source"
+                pmc_badge = f" [[{label}]]({url})"
             
-            md += f"**{self.title[:80]}**{pmc_badge} `(relevance: {score_pct}%)`\n"
+            md += f"**{self.title[:80]}**{pmc_badge}{origin_tag} `(relevance: {score_pct}%)`\n"
             md += f"> {self._clean_snippet(self.content, 240)}\n"
         
         return md
@@ -106,9 +114,11 @@ class EvidenceFormatter:
                 title=title,
                 content=doc.get("content", ""),
                 metadata={
-                    "source_url": doc.get("metadata", {}).get("source_url", ""),
+                    "source_url": meta.get("source_url", ""),
                     "score": doc.get("score", 0),
-                    "doc_id": doc.get("metadata", {}).get("doc_id", ""),
+                    "doc_id": doc_id,
+                    "source_db": meta.get("source_db", ""),
+                    "pub_year": meta.get("pub_year", ""),
                 }
             )
             self.literature_cards.append(card)
