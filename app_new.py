@@ -812,87 +812,81 @@ with gr.Blocks(
     # Status Bar
     status_html = gr.HTML(value="<div class='status-bar'>Checking services...</div>")
 
-    # Tabs
-    with gr.Tabs() as tabs:
+    # Main Research Workbench (Always Visible)
+    with gr.Row(equal_height=False):
 
-        # Tab 1: Ask
-        with gr.Tab("Ask BodhiRAG", id="query_tab"):
-            with gr.Row(equal_height=False):
-
-                # Left column - controls
-                with gr.Column(scale=1, min_width=280):
-                    gr.Markdown("### Ask a Question")
-                    
-                    query_input = gr.Textbox(
-                        label="Your Question",
-                        placeholder="e.g., What causes bone loss in microgravity?",
-                        lines=3,
-                        max_lines=6,
-                        elem_id="query-input",
+        # Left column - controls
+        with gr.Column(scale=1, min_width=280):
+            gr.Markdown("### Ask a Question")
+            
+            query_input = gr.Textbox(
+                label="Your Question",
+                placeholder="e.g., What causes bone loss in microgravity?",
+                lines=3,
+                max_lines=6,
+                elem_id="query-input",
+            )
+            
+            gr.Markdown("### Retrieval Mode")
+            mode_selector = gr.Radio(
+                choices=["Auto", "Literature", "Relationships", "Both"],
+                value="Auto",
+                label="Select how to search the knowledge base",
+                info="Auto chooses the best path for your question",
+            )
+            
+            with gr.Accordion("Advanced retrieval settings", open=False):
+                advanced_kg = gr.Checkbox(
+                    label="Enable Knowledge Graph",
+                    value=True,
+                    info="Use relationship-based reasoning"
+                )
+                advanced_vector = gr.Checkbox(
+                    label="Enable Vector Search",
+                    value=True,
+                    info="Use semantic similarity search"
+                )
+                max_results = gr.Slider(
+                    minimum=3,
+                    maximum=10,
+                    value=5,
+                    step=1,
+                    label="Maximum results",
+                )
+            
+            with gr.Row():
+                submit_btn = gr.Button("Ask BodhiRAG", variant="primary", scale=3)
+                clear_btn = gr.Button("Clear", variant="secondary", scale=1)
+            
+            gr.Markdown("---")
+            gr.Markdown("### Curated Research Scenarios")
+            
+            with gr.Column():
+                for example in EXAMPLE_QUERIES:
+                    ex_btn = gr.Button(
+                        example,
+                        variant="secondary",
+                        size="sm",
                     )
-                    
-                    # Mode selector (replaces raw toggles)
-                    gr.Markdown("### Retrieval Mode")
-                    mode_selector = gr.Radio(
-                        choices=["Auto", "Literature", "Relationships", "Both"],
-                        value="Auto",
-                        label="Select how to search the knowledge base",
-                        info="Auto chooses the best path for your question",
-                    )
-                    
-                    # Advanced settings (disclosure)
-                    with gr.Accordion("Advanced retrieval settings", open=False):
-                        advanced_kg = gr.Checkbox(
-                            label="Enable Knowledge Graph",
-                            value=True,
-                            info="Use relationship-based reasoning"
-                        )
-                        advanced_vector = gr.Checkbox(
-                            label="Enable Vector Search",
-                            value=True,
-                            info="Use semantic similarity search"
-                        )
-                        max_results = gr.Slider(
-                            minimum=3,
-                            maximum=10,
-                            value=5,
-                            step=1,
-                            label="Maximum results",
-                        )
-                    
-                    with gr.Row():
-                        submit_btn = gr.Button("Ask BodhiRAG", variant="primary", scale=3)
-                        clear_btn = gr.Button("Clear", variant="secondary", scale=1)
-                    
-                    gr.Markdown("---")
-                    gr.Markdown("### Curated Research Scenarios")
-                    
-                    with gr.Column():
-                        for example in EXAMPLE_QUERIES:
-                            ex_btn = gr.Button(
-                                example,
-                                variant="secondary",
-                                size="sm",
-                            )
-                            ex_btn.click(
-                                fn=lambda q=example: q,
-                                outputs=query_input,
-                            )
-
-                # Right column - results
-                with gr.Column(scale=2):
-                    chatbot = gr.Chatbot(
-                        label="BodhiRAG Answers",
-                        height=400,
-                        show_copy_button=True,
-                        bubble_full_width=False,
-                    )
-                    
-                    stats_display = gr.Markdown(
-                        value="*Submit a query to see retrieval statistics.*",
+                    ex_btn.click(
+                        fn=lambda q=example: q,
+                        outputs=query_input,
                     )
 
-            # Evidence panel
+        # Right column - results
+        with gr.Column(scale=2):
+            chatbot = gr.Chatbot(
+                label="BodhiRAG Answers",
+                height=400,
+                show_copy_button=True,
+                bubble_full_width=False,
+            )
+            
+            stats_display = gr.Markdown(
+                value="*Submit a query to see retrieval statistics.*",
+            )
+
+            # Evidence & Knowledge Graph side-by-side
             with gr.Row():
                 with gr.Column(scale=1):
                     source_display = gr.Markdown(
@@ -904,60 +898,72 @@ with gr.Blocks(
                         label="Knowledge Graph",
                         show_label=True,
                     )
-            
-            # Graph path disclosure
+
             with gr.Accordion("Graph paths (text)", open=False):
                 graph_path_text = gr.Markdown(
                     value="*Graph paths will appear here after a query.*"
                 )
 
-            # State
-            chat_history = gr.State([])
+    # State
+    chat_history = gr.State([])
 
-            # Event handlers
-            submit_btn.click(
-                fn=query_bodhirag,
-                inputs=[query_input, mode_selector, chat_history, advanced_kg, advanced_vector, max_results],
-                outputs=[chatbot, chat_history, source_display, kg_plot, stats_display, graph_path_text],
+    # Event handlers
+    submit_btn.click(
+        fn=query_bodhirag,
+        inputs=[query_input, mode_selector, chat_history, advanced_kg, advanced_vector, max_results],
+        outputs=[chatbot, chat_history, source_display, kg_plot, stats_display, graph_path_text],
+    )
+
+    query_input.submit(
+        fn=query_bodhirag,
+        inputs=[query_input, mode_selector, chat_history, advanced_kg, advanced_vector, max_results],
+        outputs=[chatbot, chat_history, source_display, kg_plot, stats_display, graph_path_text],
+    )
+
+    def clear_chat():
+        return [], [], "*Sources will appear here after a query.*", None, "*Submit a query to see retrieval statistics.*", "*Graph paths will appear here.*"
+
+    clear_btn.click(
+        fn=clear_chat,
+        outputs=[chatbot, chat_history, source_display, kg_plot, stats_display, graph_path_text],
+    )
+
+    # Collapsible Bottom Section: Corpus Explorer & Pipeline Architecture
+    with gr.Accordion("Corpus Explorer & Pipeline Architecture", open=False):
+        corpus_summary_md = gr.Markdown(value="*Loading corpus summary...*")
+
+        with gr.Row():
+            corpus_filter = gr.Textbox(
+                label="Filter Indexed Publications",
+                placeholder="Filter by title or PMC ID (e.g., bone, radiation, PMC5387210)...",
+                scale=4,
             )
+            corpus_refresh_btn = gr.Button("Refresh Corpus", variant="secondary", scale=1)
 
-            query_input.submit(
-                fn=query_bodhirag,
-                inputs=[query_input, mode_selector, chat_history, advanced_kg, advanced_vector, max_results],
-                outputs=[chatbot, chat_history, source_display, kg_plot, stats_display, graph_path_text],
-            )
+        corpus_df = gr.Dataframe(
+            headers=["Title", "PMC ID", "URL", "Chunks"],
+            datatype=["str", "str", "str", "number"],
+            interactive=False,
+            wrap=True,
+            label="Indexed NASA Space Biology Publications",
+        )
 
-            def clear_chat():
-                return [], [], "*Sources will appear here after a query.*", None, "*Submit a query to see retrieval statistics.*", "*Graph paths will appear here.*"
+        corpus_filter.change(
+            fn=get_corpus_rows,
+            inputs=corpus_filter,
+            outputs=corpus_df,
+        )
+        corpus_refresh_btn.click(
+            fn=lambda f: (get_corpus_summary_md(), get_corpus_rows(f)),
+            inputs=corpus_filter,
+            outputs=[corpus_summary_md, corpus_df],
+        )
 
-            clear_btn.click(
-                fn=clear_chat,
-                outputs=[chatbot, chat_history, source_display, kg_plot, stats_display, graph_path_text],
-            )
+        gr.Markdown("---")
+        gr.Markdown(PIPELINE_ARCHITECTURE_MD)
 
-        # Tab 2: Explore (renamed from Statistics)
-        with gr.Tab("Explore the Corpus", id="explore_tab"):
-            gr.Markdown("## Explore the Corpus\n\nDiscover what's in the knowledge base and find example queries.")
-            
-            with gr.Row():
-                refresh_btn = gr.Button("Refresh Statistics", variant="secondary")
-            
-            explore_md = gr.Markdown(value="*Click Refresh to load corpus information.*")
-            
-            refresh_btn.click(fn=get_explore_stats, outputs=explore_md)
-            demo.load(fn=get_explore_stats, outputs=explore_md)
-
-        # Tab 3: Data Pipeline (maintainer only)
-        with gr.Tab("Data Pipeline", id="pipeline_tab"):
-            if settings.is_maintainer_mode():
-                gr.Markdown("""
-                ## Corpus Ingestion Pipeline
-                
-                Process NASA publications from PubMed Central to build the knowledge base.
-                
-                **Warning:** This modifies the shared corpus. Only run in maintainer mode.
-                """)
-
+        if settings.is_maintainer_mode():
+            with gr.Accordion("Maintainer Corpus Upload", open=False):
                 with gr.Row():
                     with gr.Column(scale=1):
                         csv_upload = gr.File(
@@ -965,7 +971,6 @@ with gr.Blocks(
                             file_types=[".csv"],
                             type="filepath",
                         )
-                        
                         max_docs_slider = gr.Slider(
                             minimum=1,
                             maximum=100,
@@ -973,68 +978,28 @@ with gr.Blocks(
                             step=1,
                             label="Max Documents",
                         )
-
                         pipeline_btn = gr.Button("Run Pipeline", variant="primary")
-
                     with gr.Column(scale=1):
-                        gr.Markdown("""
-                        ### CSV Format
-                        
-                        Required columns:
-                        - **Title**: publication title
-                        - **Link**: PMC URL
-                        
-                        ### Estimates
-                        - 15-60 seconds per document
-                        - 10 docs ≈ 5-10 minutes
-                        
-                        ### Optional: Neo4j
-                        
-                        Set these secrets for Knowledge Graph:
-                        ```
-                        NEO4J_URI
-                        NEO4J_USERNAME
-                        NEO4J_PASSWORD
-                        ```
-                        """)
-
+                        gr.Markdown(
+                            "Required CSV columns: **Title**, **Link** (PMC URL)."
+                        )
                 pipeline_output = gr.Markdown(value="*Pipeline output will appear here.*")
-                
                 pipeline_btn.click(
                     fn=run_pipeline_with_preflight,
                     inputs=[max_docs_slider, csv_upload],
                     outputs=pipeline_output,
                 )
-            else:
-                gr.Markdown("""
-                ## Data Pipeline
-                
-                ⚠️ **Ingestion is disabled in this mode.**
-                
-                The data pipeline is only available in **Maintainer Mode** to prevent 
-                concurrent uploads from contaminating a shared public corpus.
-                
-                To enable corpus builds, set:
-                ```
-                OPERATING_MODE=maintainer_ingest
-                ```
-                
-                For query-only access, use the **Ask BodhiRAG** tab.
-                """)
 
-        # Tab 4: About
-        with gr.Tab("About", id="about_tab"):
-            about_content_filled = ABOUT_CONTENT.format(
-                mode=settings.get_mode_description()
-            )
-            gr.Markdown(about_content_filled)
-
-    # Load status on startup
-    def load_status():
+    # Load status and corpus explorer on startup
+    def load_workbench_init():
         v_ok, g_ok, gen_ok, v_count, g_count, model = get_connection_status()
-        return format_status_html_user_facing(v_ok, g_ok, gen_ok, v_count, g_count, model)
+        status_badge_html = format_status_html_user_facing(v_ok, g_ok, gen_ok, v_count, g_count, model)
+        return status_badge_html, get_corpus_summary_md(), get_corpus_rows("")
 
-    demo.load(fn=load_status, outputs=status_html)
+    demo.load(
+        fn=load_workbench_init,
+        outputs=[status_html, corpus_summary_md, corpus_df],
+    )
 
 
 # ---------------------------------------------------------------------------
