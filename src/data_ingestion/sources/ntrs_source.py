@@ -42,7 +42,12 @@ class NTRSSource(BaseAcademicSource):
             if not ntrs_id or not title or not abstract:
                 continue
 
-            pub_date = str(item.get("publicationDate") or item.get("created") or "")
+            pub_date = str(
+                item.get("publicationDate")
+                or item.get("distributionDate")
+                or item.get("created")
+                or ""
+            )
             year_match = re.search(r"(19|20)\d{2}", pub_date)
             pub_year = int(year_match.group(0)) if year_match else None
             if pub_year is not None and pub_year < self.min_year:
@@ -76,12 +81,13 @@ class NTRSSource(BaseAcademicSource):
                     NTRS_SEARCH_URL,
                     params={
                         "q": q,
-                        "size": min(per_query, 50),
-                        "sort": "-publicationDate",
+                        "page.size": min(per_query * 2, 50),
                     },
                     headers={"Accept": "application/json"},
                 )
-                for paper in self.parse_response(resp.json()):
+                parsed = self.parse_response(resp.json())
+                logger.info(f"NASA NTRS query {q!r}: status={resp.status_code}, kept={len(parsed)}")
+                for paper in parsed:
                     if paper.doc_id not in seen_ids:
                         seen_ids.add(paper.doc_id)
                         collected.append(paper)
