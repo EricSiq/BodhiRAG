@@ -73,6 +73,21 @@ class TestVectorStoreConnector(unittest.TestCase):
             self.assertEqual(len(filtered), 1)
             self.assertEqual(len(vs.list_indexed_publications(query_filter="nonexistent")), 0)
 
+    def test_concurrent_ensure_runtime_dir_writes_ready_marker(self):
+        import threading
+        from pathlib import Path
+
+        with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as tmpdir:
+            target = Path(tmpdir) / "chroma_race"
+            vs1 = VectorStoreConnector(persist_directory=str(target))
+            vs2 = VectorStoreConnector(persist_directory=str(target))
+            t1 = threading.Thread(target=vs1._ensure_runtime_dir)
+            t2 = threading.Thread(target=vs2._ensure_runtime_dir)
+            t1.start(); t2.start()
+            t1.join(); t2.join()
+            self.assertTrue((target / ".ready").exists())
+            self.assertTrue((target / "chroma.sqlite3").exists())
+
 
 class TestLLMInferenceService(unittest.TestCase):
     """Tests for Qwen 3.5 prompt construction and fallbacks."""

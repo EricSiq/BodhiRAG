@@ -11,6 +11,7 @@ Startup logic:
 import os
 import shutil
 import logging
+import threading
 from pathlib import Path
 from typing import List, Dict, Any, Optional
 
@@ -26,6 +27,7 @@ logger = logging.getLogger(__name__)
 _PROJECT_ROOT = Path(__file__).parent.parent.parent
 _PRESEEDED_DIR = _PROJECT_ROOT / "data" / "chroma_preseeded"
 _RUNTIME_DIR_DEFAULT = "/tmp/chroma_db"
+_COPY_LOCK = threading.Lock()
 
 
 class VectorStoreConnector:
@@ -82,31 +84,31 @@ class VectorStoreConnector:
 
     def _ensure_runtime_dir(self):
         """
-        Set up the runtime ChromaDB directory.
-        If it's empty/missing and a pre-seeded DB exists, copy that over.
+        Set up the runtime ChromaDB directory safely under concurrent cold starts.
+        If empty and a pre-seeded DB exists, copy it under a lock and write .ready.
         """
         runtime = Path(self.persist_directory)
-        runtime.mkdir(parents=True, exist_ok=True)
+        with _COPY_LOCK:
+            runtime.mkdir(parents=True, exist_ok=True)
+            ready_marker = runtime / ".ready"
+            runtime_files = [p for p in runtime.iterdir() if p.name != ".ready"]
+            is_empty = len(runtime_files) == 0
 
-        # Check if runtime dir is empty (new Space launch)
-        runtime_files = list(runtime.iterdir()) if runtime.exists() else []
-        is_empty = len(runtime_files) == 0
-
-        if is_empty and _PRESEEDED_DIR.exists():
-            logger.info(f"📦 Copying pre-seeded ChromaDB from {_PRESEEDED_DIR}")
-            try:
-                # Copy all files from pre-seeded to runtime
-                for item in _PRESEEDED_DIR.iterdir():
-                    if item.name == "seed_manifest.json":
-                        continue  # skip manifest
-                    dest = runtime / item.name
-                    if item.is_dir():
-                        shutil.copytree(str(item), str(dest), dirs_exist_ok=True)
-                    else:
-                        shutil.copy2(str(item), str(dest))
-                logger.info(f"✅ Pre-seeded DB copied to {runtime}")
-            except Exception as e:
-                logger.warning(f"⚠️  Could not copy pre-seeded DB: {e}: starting fresh")
+            if not ready_marker.exists() and is_empty and _PRESEEDED_DIR.exists():
+                logger.info(f"Copying pre-seeded ChromaDB from {_PRESEEDED_DIR}")
+                try:
+                    for item in _PRESEEDED_DIR.iterdir():
+                        if item.name == "seed_manifest.json":
+                            continue
+                        dest = runtime / item.name
+                        if item.is_dir():
+                            shutil.copytree(str(item), str(dest), dirs_exist_ok=True)
+                        else:
+                            shutil.copy2(str(item), str(dest))
+                    ready_marker.touch()
+                    logger.info(f"Pre-seeded DB copied to {runtime}")
+                except Exception as e:
+                    logger.warning(f"Could not copy pre-seeded DB: {e}: starting fresh")
 
     def _initialize_embedding_model(self):
         """Initialize embedding model (Granite preferred, MiniLM fallback)."""
