@@ -117,6 +117,20 @@ class TestEvidenceFormatter(unittest.TestCase):
         self.assertIn("relevance: 88%", md)
         self.assertIn("Microgravity", md)
 
+    def test_format_retrieval_results_does_not_truncate_at_six(self):
+        formatter = EvidenceFormatter()
+        vs = [
+            {
+                "content": f"Passage content {i}.",
+                "metadata": {"source_title": f"Paper {i}", "doc_id": f"PMC{100 + i}"},
+                "score": 0.85,
+            }
+            for i in range(8)
+        ]
+        md = formatter.format_retrieval_results([], vs, route="semantic")
+        self.assertEqual(len(formatter.literature_cards), 8)
+        self.assertIn("[S8]", md)
+
     def test_format_status_bar_qwen35(self):
         html_out = format_status_bar(
             vector_available=True,

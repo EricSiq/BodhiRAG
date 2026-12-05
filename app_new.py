@@ -160,9 +160,10 @@ def determine_route_from_mode(mode: str, query: str) -> str:
     Implements mode selector from FRONTEND_UX_DESIGN.md
     """
     if mode == "Auto":
-        # Use Qwen/LLM-based routing
         routing = classify_route_with_qwen(query)
-        return routing.get("route", "hybrid")
+        route = routing.get("route", "hybrid")
+        # Never drop the 391-chunk literature store on Auto causal queries
+        return "hybrid" if route == "graph" else route
     elif mode == "Literature":
         return "semantic"
     elif mode == "Relationships":
@@ -475,9 +476,9 @@ def get_corpus_rows(filter_text: str = "") -> List[List[Any]]:
     ]
 
 
-def get_corpus_summary_md() -> str:
+def get_corpus_summary_md(health=None) -> str:
     """Return live corpus and knowledge graph summary markdown."""
-    health = update_service_health()
+    health = health or update_service_health()
     kg_stats = kg_connector.export_graph_stats()
     pubs = vs_connector.list_indexed_publications()
 
@@ -996,11 +997,18 @@ with gr.Blocks(
                     outputs=pipeline_output,
                 )
 
-    # Load status and corpus explorer on startup
+    # Load status and corpus explorer on startup (single health check)
     def load_workbench_init():
-        v_ok, g_ok, gen_ok, v_count, g_count, model = get_connection_status()
-        status_badge_html = format_status_html_user_facing(v_ok, g_ok, gen_ok, v_count, g_count, model)
-        return status_badge_html, get_corpus_summary_md(), get_corpus_rows("")
+        health = update_service_health()
+        status_badge_html = format_status_html_user_facing(
+            health.vector_available,
+            health.graph_available,
+            health.generation_available,
+            health.vector_document_count,
+            health.graph_entity_count,
+            health.generation_model,
+        )
+        return status_badge_html, get_corpus_summary_md(health=health), get_corpus_rows("")
 
     demo.load(
         fn=load_workbench_init,

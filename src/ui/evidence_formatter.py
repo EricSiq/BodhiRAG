@@ -94,9 +94,9 @@ class EvidenceFormatter:
         self.literature_cards = []
         self.graph_cards = []
         
-        # Create literature cards
+        # Create literature cards (respect full retrieved count from max_results slider)
         seen_keys = set()
-        for i, doc in enumerate(vs_results[:6], 1):
+        for i, doc in enumerate(vs_results, 1):
             meta = doc.get("metadata", {}) or {}
             doc_id = meta.get("doc_id", "")
             raw_title = meta.get("source_title", "")
