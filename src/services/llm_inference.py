@@ -76,25 +76,29 @@ def _get_api_url() -> str:
     return HF_API_URL_QWEN
 
 
-def _hf_inference(prompt: str, max_new_tokens: int = 512, temperature: float = 0.3) -> str:
+def _hf_inference(
+    prompt: str = "",
+    max_new_tokens: int = 512,
+    temperature: float = 0.3,
+    messages: Optional[List[Dict[str, str]]] = None,
+) -> str:
     """
     Call the HF Inference API with primary Qwen 3.5 routing and fallback.
-    Returns generated text, or raises an exception on unrecoverable error.
+    Accepts structured `messages` directly for chat_completion to avoid double-wrapping ChatML.
     """
     if not HF_TOKEN:
         logger.warning("HF_TOKEN not set: cannot call HF API")
         return ""
-    
+
+    chat_messages = messages or [{"role": "user", "content": prompt}]
+
     # Try using huggingface_hub InferenceClient chat_completion first for Qwen 3.5
     try:
         from huggingface_hub import InferenceClient
         client = InferenceClient(token=HF_TOKEN, timeout=60)
-        messages = [
-            {"role": "user", "content": prompt}
-        ]
         response = client.chat_completion(
             model=QWEN_MODEL,
-            messages=messages,
+            messages=chat_messages,
             max_tokens=max_new_tokens,
             temperature=temperature,
         )
@@ -105,10 +109,14 @@ def _hf_inference(prompt: str, max_new_tokens: int = 512, temperature: float = 0
     except Exception as e:
         logger.info(f"InferenceClient chat_completion with {QWEN_MODEL} returned: {e}; falling back to raw REST API")
 
+    raw_prompt = prompt
+    if not raw_prompt and messages:
+        raw_prompt = "\n\n".join(m.get("content", "") for m in messages)
+
     api_url = _get_api_url()
     headers = {"Authorization": f"Bearer {HF_TOKEN}"}
     payload = {
-        "inputs": prompt,
+        "inputs": raw_prompt,
         "parameters": {
             "max_new_tokens": max_new_tokens,
             "temperature": temperature,
@@ -323,15 +331,8 @@ Guidelines:
 Do not make claims without citation support."""
 
 
-def build_rag_prompt(
-    query: str,
-    kg_results: list,
-    vs_results: list,
-    provider: str = "qwen",
-) -> str:
-    """Build a structured RAG prompt for the appropriate model format."""
-    
-    # Build context sections
+def _build_context_str(kg_results: list, vs_results: list) -> str:
+    """Format KG and vector search results into a shared context block."""
     context_parts = []
 
     if kg_results:
@@ -341,7 +342,7 @@ def build_rag_prompt(
             pred = rel.get("relationship", "")
             obj = rel.get("object", "")
             evidence = rel.get("evidence", "")
-            kg_section += f"{i}. **{subj}** → *{pred}* → **{obj}**"
+            kg_section += f"{i}. **{subj}** -> *{pred}* -> **{obj}**"
             if evidence:
                 kg_section += f"\n   Evidence: \"{evidence[:150]}\""
             kg_section += "\n"
@@ -356,24 +357,46 @@ def build_rag_prompt(
             vs_section += f"**[S{i}]** *{title}* (relevance: {score:.2f})\n{content}\n\n"
         context_parts.append(vs_section)
 
-    if not context_parts:
-        context_str = "No specific context retrieved from the knowledge base."
-    else:
-        context_str = "\n".join(context_parts)
+    return "\n".join(context_parts) if context_parts else "No specific context retrieved from the knowledge base."
+
+
+def build_rag_messages(
+    query: str,
+    kg_results: list,
+    vs_results: list,
+    provider: str = "qwen",
+) -> List[Dict[str, str]]:
+    """Build structured chat messages without raw ChatML tags (for InferenceClient.chat_completion)."""
+    context_str = _build_context_str(kg_results, vs_results)
+    system_prompt = RAG_SYSTEM_PROMPT_QWEN if provider == "qwen" else RAG_SYSTEM_PROMPT_MISTRAL
+    user_prompt = (
+        f"## Research Context\n{context_str}\n\n## Question\n{query}\n\n"
+        f"Provide a comprehensive, evidence-based answer with citations [S1], [S2] where appropriate."
+    )
+    return [
+        {"role": "system", "content": system_prompt},
+        {"role": "user", "content": user_prompt},
+    ]
+
+
+def build_rag_prompt(
+    query: str,
+    kg_results: list,
+    vs_results: list,
+    provider: str = "qwen",
+) -> str:
+    """Build a raw text-generation RAG prompt (for local/legacy text-generation endpoints)."""
+    msgs = build_rag_messages(query, kg_results, vs_results, provider=provider)
+    system_prompt = msgs[0]["content"]
+    user_prompt = msgs[1]["content"]
 
     if provider == "qwen":
-        system_prompt = RAG_SYSTEM_PROMPT_QWEN
-        prompt = (
+        return (
             f"<|im_start|>system\n{system_prompt}<|im_end|>\n"
-            f"<|im_start|>user\n## Research Context\n{context_str}\n\n## Question\n{query}\n\n"
-            f"Provide a comprehensive, evidence-based answer with citations [S1], [S2] where appropriate.<|im_end|>\n"
+            f"<|im_start|>user\n{user_prompt}<|im_end|>\n"
             f"<|im_start|>assistant\n"
         )
-    else:
-        system_prompt = RAG_SYSTEM_PROMPT_MISTRAL
-        prompt = f"[INST] {system_prompt}\n\n## Research Context\n{context_str}\n\n## Question\n{query}\n\nProvide a comprehensive, evidence-based answer referencing the sources above. [/INST]"
-    
-    return prompt
+    return f"[INST] {system_prompt}\n\n{user_prompt} [/INST]"
 
 
 def generate_answer(
@@ -385,18 +408,18 @@ def generate_answer(
     Generate an LLM-powered answer using configured provider.
     Falls back to template synthesis if no model is available.
     """
-    # Check if any model is available
     if LLM_PROVIDER == "template" or (not HF_TOKEN and not QWEN_LOCAL_ENABLED):
         return _template_fallback(query, kg_results, vs_results)
 
     try:
         provider = LLM_PROVIDER if LLM_PROVIDER in ["qwen", "mistral"] else "qwen"
-        prompt = build_rag_prompt(query, kg_results, vs_results, provider)
         
         if QWEN_LOCAL_ENABLED:
+            prompt = build_rag_prompt(query, kg_results, vs_results, provider)
             answer = _local_qwen_inference(prompt, max_new_tokens=800, temperature=0.3)
         else:
-            answer = _hf_inference(prompt, max_new_tokens=800, temperature=0.3)
+            messages = build_rag_messages(query, kg_results, vs_results, provider)
+            answer = _hf_inference(messages=messages, max_new_tokens=800, temperature=0.3)
         
         if not answer:
             logger.warning("Empty response from LLM, using fallback")

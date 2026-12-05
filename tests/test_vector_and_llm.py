@@ -11,6 +11,7 @@ from langchain_core.documents import Document
 
 from src.graph_rag.vector_connector import VectorStoreConnector
 from src.services.llm_inference import (
+    build_rag_messages,
     build_rag_prompt,
     get_model_status,
     _template_fallback,
@@ -88,6 +89,16 @@ class TestLLMInferenceService(unittest.TestCase):
         self.assertIn("<|im_start|>user", prompt)
         self.assertIn("<|im_start|>assistant", prompt)
         self.assertIn("[S1]", prompt)
+
+    def test_build_rag_messages_has_no_raw_chatml_tags(self):
+        kg = [{"subject": "Microgravity", "relationship": "causes", "object": "Bone Loss", "evidence": "Span"}]
+        vs = [{"content": "Bone density decreases.", "metadata": {"source_title": "Study 1"}, "score": 0.9}]
+        msgs = build_rag_messages("What causes bone loss?", kg, vs, provider="qwen")
+        self.assertEqual([m["role"] for m in msgs], ["system", "user"])
+        for m in msgs:
+            self.assertNotIn("<|im_start|>", m["content"])
+            self.assertNotIn("<|im_end|>", m["content"])
+        self.assertIn("[S1]", msgs[1]["content"])
 
     def test_template_fallback_formats_sources(self):
         kg = [{"subject": "Radiation", "relationship": "causes", "object": "DNA Damage", "evidence": "Breaks"}]
