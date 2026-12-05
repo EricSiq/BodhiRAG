@@ -29,7 +29,7 @@ pyarrow<17.0.0
 langchain-core>=0.2.0,<0.4.0
 
 # Hugging Face Inference API
-huggingface-hub>=0.22.0,<1.0.0
+huggingface-hub>=0.26.0,<1.0.0
 
 # Data & config
 pydantic>=2.6.0,<2.11.0
